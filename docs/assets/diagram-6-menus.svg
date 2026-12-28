@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740">
+ <rect x="0" y="0" width="1200" height="740" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A">3. Complete Map of the 6 Main Menus — PROFI TX 16 (v30.0)</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Items highlighted in amber indicate v30.0 additions (7 modular PTX16_MODS files)</text>
+ <rect x="30" y="82" width="368" height="310" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="30" y="82" width="368" height="32" rx="8" fill="#1E3A8A"/>
+ <rect x="30" y="100" width="368" height="14" fill="#1E3A8A"/>
+ <text x="44" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1. SETUP</text>
+ <circle cx="45" cy="128" r="2.5" fill="#1E3A8A"/><text x="54" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Sounds &amp; Haptic · RF / Telemetry</text>
+ <circle cx="45" cy="147" r="2.5" fill="#1E3A8A"/><text x="54" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Flight Modes FM0..FM8 + WAV Alerts</text>
+ <circle cx="45" cy="166" r="2.5" fill="#1E3A8A"/><text x="54" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Sensors &amp; 5 LEDs + Pack mAh Alarm:</text>
+ <text x="56" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">LiPo/LiFe/Pb/NiMH, Sag 0–10s, ETA</text>
+ <circle cx="45" cy="204" r="2.5" fill="#1E3A8A"/><text x="54" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Vario &amp; Altitude Callout (Step m)</text>
+ <circle cx="45" cy="223" r="2.5" fill="#1E3A8A"/><text x="54" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Live Inputs + Switch &amp; Knob Map</text>
+ <circle cx="45" cy="242" r="2.5" fill="#1E3A8A"/><text x="54" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Logical Switches L01..L16 (Telem.)</text>
+ <circle cx="45" cy="261" r="2.5" fill="#1E3A8A"/><text x="54" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Special Functions SF1..SF16</text>
+ <circle cx="45" cy="280" r="2.5" fill="#1E3A8A"/><text x="54" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Global Variables GV1..GV9</text>
+ <circle cx="45" cy="299" r="2.5" fill="#1E3A8A"/><text x="54" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Failsafe CH1..CH16 (INT/EXT)</text>
+ <circle cx="45" cy="318" r="2.5" fill="#1E3A8A"/><text x="54" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Digi-Adjust S1 / S2 · Trainer (L/S)</text>
+ <circle cx="45" cy="337" r="2.5" fill="#1E3A8A"/><text x="54" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Transmitter, HD, PIN, SAFETY Check</text>
+ <circle cx="45" cy="356" r="2.5" fill="#1E3A8A"/><text x="54" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Language (DE/EN/PL) &amp; Backup 15/15</text>
+ <rect x="416" y="82" width="368" height="310" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="416" y="82" width="368" height="32" rx="8" fill="#0F766E"/>
+ <rect x="416" y="100" width="368" height="14" fill="#0F766E"/>
+ <text x="430" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2. CTRL (GEBER)</text>
+ <circle cx="431" cy="128" r="2.5" fill="#0F766E"/><text x="440" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Aileron / Elevator / Rudder / Throttle</text>
+ <text x="442" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Multi-line D/R &amp; Expo L1..L6 (SW, FM, GV)</text>
+ <circle cx="431" cy="166" r="2.5" fill="#0F766E"/><text x="440" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Throttle Cut (NOT-AUS) &amp; Slow-Up</text>
+ <circle cx="431" cy="185" r="2.5" fill="#0F766E"/><text x="440" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Drive PRO: Scale Limit + Cruise [v30]</text>
+ <text x="442" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">FWD Cap GV8 (100% REV), Cruise GV9</text>
+ <circle cx="431" cy="223" r="2.5" fill="#0F766E"/><text x="440" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Sequencer (Gear / Doors / Motor)</text>
+ <circle cx="431" cy="242" r="2.5" fill="#0F766E"/><text x="440" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">MultiPos (2..9 Pos / 6POS / 2×Sw)</text>
+ <circle cx="431" cy="261" r="2.5" fill="#0F766E"/><text x="440" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">MultiSwitch 8–16 v3 PRO [v30]:</text>
+ <text x="442" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">HW*, Groups G1..G4, Slow 0–6s, DIR/COD</text>
+ <text x="442" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">6 Scenes S1..S6 (cascade) + COLREG/Morse</text>
+ <circle cx="431" cy="318" r="2.5" fill="#0F766E"/><text x="440" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Digital Trims + Trim -&gt; Subtrim</text>
+ <circle cx="431" cy="337" r="2.5" fill="#0F766E"/><text x="440" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Shortcut -&gt; Global Vars GV1..GV9</text>
+ <rect x="802" y="82" width="368" height="310" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="2"/>
+ <rect x="802" y="82" width="368" height="32" rx="8" fill="#9A3412"/>
+ <rect x="802" y="100" width="368" height="14" fill="#9A3412"/>
+ <text x="816" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3. MIXER</text>
+ <circle cx="817" cy="128" r="2.5" fill="#9A3412"/><text x="826" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">CH1..CH16 Mix List (ASSIGN=move)</text>
+ <circle cx="817" cy="147" r="2.5" fill="#9A3412"/><text x="826" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Line Edit: Weight/Off (GV), Mode, SW,</text>
+ <text x="828" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">FM0..8, Curve, Slow/Delay, Duplicate</text>
+ <circle cx="817" cy="185" r="2.5" fill="#9A3412"/><text x="826" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">+ Add Mix · Curves Editor CV1..CV16</text>
+ <circle cx="817" cy="204" r="2.5" fill="#9A3412"/><text x="826" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Shortcut -&gt; Global Vars GV1..GV9</text>
+ <circle cx="817" cy="223" r="2.5" fill="#9A3412"/><text x="826" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">+ Mixer Assistant (12 Templates):</text>
+ <text x="828" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">1–7: Butterfly..Aileron Differential</text>
+ <text x="828" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">8–9: CH CLONE, ZERO-TURN (Twin Motor)</text>
+ <circle cx="817" cy="280" r="2.5" fill="#9A3412"/><text x="826" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">10: SAIL WINCH + 4P Courses [v30]</text>
+ <text x="828" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">4P Presets (GV7), Jib GV6, Gust Slow</text>
+ <text x="828" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">11–12: BOW THRUSTER (L09) · TURRET 2D</text>
+ <circle cx="817" cy="337" r="2.5" fill="#9A3412"/><text x="826" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Pitch/Throttle Curves (FM0..3, CV1..8)</text>
+ <rect x="30" y="412" width="368" height="304" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+ <rect x="30" y="412" width="368" height="32" rx="8" fill="#B45309"/>
+ <rect x="30" y="430" width="368" height="14" fill="#B45309"/>
+ <text x="44" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4. SERVO</text>
+ <circle cx="45" cy="458" r="2.5" fill="#B45309"/><text x="54" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Calibration CH1..CH16 (Abgleich):</text>
+ <text x="56" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Name, REV, Subtrim, Limit, PPM µs</text>
+ <text x="56" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Output curve 2P/3P/5P/9P</text>
+ <circle cx="45" cy="515" r="2.5" fill="#B45309"/><text x="54" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Abgleichhilfe Clamp (ASSIGN)</text>
+ <circle cx="45" cy="534" r="2.5" fill="#B45309"/><text x="54" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Twin-ESC Balance (CV10/11) [v30]</text>
+ <text x="56" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Separate FWD (±25%) &amp; REV (±35%) bias,</text>
+ <text x="56" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">L/R deadband (0..15%), output bind</text>
+ <circle cx="45" cy="591" r="2.5" fill="#B45309"/><text x="54" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Assign &amp; Points (Zuordnung)</text>
+ <circle cx="45" cy="610" r="2.5" fill="#B45309"/><text x="54" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Servo Auto-Sweep (Testlauf 0.4–6s)</text>
+ <circle cx="45" cy="629" r="2.5" fill="#B45309"/><text x="54" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Graphic / Numeric Monitor (INFO 7–8)</text>
+ <circle cx="45" cy="648" r="2.5" fill="#B45309"/><text x="54" y="652" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Shortcut -&gt; Failsafe CH1..CH16</text>
+ <rect x="416" y="412" width="368" height="304" rx="8" fill="#F8FAFC" stroke="#6B21A8" stroke-width="2"/>
+ <rect x="416" y="412" width="368" height="32" rx="8" fill="#6B21A8"/>
+ <rect x="416" y="430" width="368" height="14" fill="#6B21A8"/>
+ <text x="430" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">5. TIMER</text>
+ <circle cx="431" cy="458" r="2.5" fill="#6B21A8"/><text x="440" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Select Timer T1 / T2 / T3 (EdgeTX)</text>
+ <circle cx="431" cy="477" r="2.5" fill="#6B21A8"/><text x="440" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Current value, start, mode, beep</text>
+ <circle cx="431" cy="496" r="2.5" fill="#6B21A8"/><text x="440" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Alarm Clock · Model Time · Radio Time</text>
+ <circle cx="431" cy="515" r="2.5" fill="#6B21A8"/><text x="440" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Competition Race Timer:</text>
+ <text x="442" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">NS 1+7m, NSS 2+10m, Heat, Sprint, Custom</text>
+ <circle cx="431" cy="553" r="2.5" fill="#6B21A8"/><text x="440" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Scale GPS Speed [v30] -&gt; INFO 12</text>
+ <text x="442" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Scales 1:10..1:350, Froude / Linear,</text>
+ <text x="442" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">scale target, wake alert, Vmax record</text>
+ <circle cx="431" cy="610" r="2.5" fill="#6B21A8"/><text x="440" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Black Box Log (10 runs + tag R)</text>
+ <circle cx="431" cy="629" r="2.5" fill="#6B21A8"/><text x="440" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">60s Telemetry Graph -&gt; INFO 9</text>
+ <rect x="802" y="412" width="368" height="304" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+ <rect x="802" y="412" width="368" height="32" rx="8" fill="#334155"/>
+ <rect x="802" y="430" width="368" height="14" fill="#334155"/>
+ <text x="816" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">6. MEMORY</text>
+ <circle cx="817" cy="458" r="2.5" fill="#334155"/><text x="826" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">View &amp; Rename EdgeTX Model</text>
+ <circle cx="817" cy="477" r="2.5" fill="#334155"/><text x="826" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Apply Model Template -&gt; EdgeTX (15×)</text>
+ <circle cx="817" cy="496" r="2.5" fill="#334155"/><text x="826" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Model Flight / Run Time</text>
+ <circle cx="817" cy="515" r="2.5" fill="#334155"/><text x="826" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Boot SAFETY Checklist</text>
+ <circle cx="817" cy="534" r="2.5" fill="#334155"/><text x="826" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Checklist &amp; Model Logbook [v30]</text>
+ <text x="828" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">6 items (4 presets), pack/ballast/prop,</text>
+ <text x="828" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">engine hours + service alert -&gt; INFO 13</text>
+ <circle cx="817" cy="591" r="2.5" fill="#334155"/><text x="826" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Switch &amp; Knob Map (SW/POT/LS/Scenes)</text>
+ <circle cx="817" cy="610" r="2.5" fill="#334155"/><text x="826" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Safety Auditor (8 Live Checks)</text>
+ <circle cx="817" cy="629" r="2.5" fill="#334155"/><text x="826" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Save UI Config to SD Card</text>
+ </svg>

@@ -1,0 +1,62 @@
+<svg width="1200" height="340" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340">
+ <defs>
+ <marker id="arr_zt_red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626"/></marker>
+ <marker id="arr_zt_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803D"/></marker>
+ <marker id="arr_zt_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/></marker>
+ </defs>
+ <rect x="0" y="0" width="1200" height="340" fill="#FFFFFF"/>
+ <text x="600" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="700" text-anchor="middle" fill="#0F172A">6. Mixer Assistant: #8 CHANNEL CLONE (MA_CL) &amp; #9 ZERO-TURN Differential Drive (MA_ZT)</text>
+ <text x="600" y="53" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Channel cloning (SLAVE/COPY) and counter-rotating pivot turns (PIVOT: green MotL + forward, red MotR − reverse)</text>
+
+ <!-- LEFT: #8 CHANNEL CLONE -->
+ <rect x="34" y="72" width="540" height="248" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="34" y="72" width="540" height="32" rx="8" fill="#0F766E"/>
+ <rect x="34" y="90" width="540" height="14" fill="#0F766E"/>
+ <text x="50" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">A. Assistant #8: CHANNEL CLONE (tag MA_CL)</text>
+ <rect x="52" y="120" width="132" height="66" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+ <text x="118" y="146" font-family="Consolas, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#134E4A">MASTER</text>
+ <text x="118" y="168" font-family="Consolas, Menlo, monospace" font-size="12" text-anchor="middle" fill="#0F766E">CH1 (AilL)</text>
+ <line x1="184" y1="153" x2="262" y2="153" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr_zt_grn)"/>
+ <text x="223" y="142" font-family="Consolas, Menlo, monospace" font-size="10.2" font-weight="700" text-anchor="middle" fill="#0F766E">SLAVE / COPY</text>
+ <text x="223" y="170" font-family="Consolas, Menlo, monospace" font-size="10.2" text-anchor="middle" fill="#475569">%/GV · NOR/REV</text>
+ <rect x="266" y="120" width="144" height="66" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+ <text x="338" y="146" font-family="Consolas, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#14532D">CLONE</text>
+ <text x="338" y="168" font-family="Consolas, Menlo, monospace" font-size="12" text-anchor="middle" fill="#15803D">CH5 (AilL2)</text>
+ <rect x="424" y="120" width="132" height="66" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+ <text x="490" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="700" text-anchor="middle" fill="#0F172A">+ Copy Output</text>
+ <text x="490" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#475569">Min/Max, Subtrim,</text>
+ <text x="490" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#475569">PPM, Sym., Curve</text>
+ <text x="52" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• <tspan font-weight="700">SLAVE (Live):</tspan> Target CH reads directly from Master CH — any</text>
+ <text x="62" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#334155">future Master mixer edits apply automatically to the Clone too.</text>
+ <text x="52" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• <tspan font-weight="700">COPY (Mix):</tspan> duplicates each mixer line with scaling &amp; polarity</text>
+ <text x="62" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#334155">recalculated — both channels can then be fine-tuned independently.</text>
+ <text x="52" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#475569">Use cases: dual elevator/rudder servos, twin flaps, ganged rudders.</text>
+
+ <!-- RIGHT: #9 ZERO-TURN HULL DIAGRAM (GREEN MotL+ / RED MotR- / PIVOT) -->
+ <rect x="594" y="72" width="572" height="248" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <rect x="594" y="72" width="572" height="32" rx="8" fill="#B45309"/>
+ <rect x="594" y="90" width="572" height="14" fill="#B45309"/>
+ <text x="610" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. Assistant #9: ZERO-TURN — Twin-Motor Differential (tag MA_ZT)</text>
+
+ <rect x="630" y="126" width="132" height="164" rx="28" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+ <text x="696" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400E">BOW / FRONT</text>
+ <rect x="618" y="176" width="22" height="72" rx="4" fill="#15803D"/>
+ <line x1="629" y1="172" x2="629" y2="132" stroke="#15803D" stroke-width="3" marker-end="url(#arr_zt_grn)"/>
+ <text x="629" y="266" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#15803D">MotL +</text>
+ <rect x="752" y="176" width="22" height="72" rx="4" fill="#DC2626"/>
+ <line x1="763" y1="252" x2="763" y2="292" stroke="#DC2626" stroke-width="3" marker-end="url(#arr_zt_red)"/>
+ <text x="763" y="168" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#DC2626">MotR −</text>
+ <path d="M 674 208 A 24 24 0 1 1 718 208" fill="none" stroke="#B45309" stroke-width="2.5" marker-end="url(#arr_zt_amb)"/>
+ <text x="696" y="230" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400E">PIVOT</text>
+
+ <text x="802" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Mixing Equations (2× Bidirectional ESCs):</text>
+ <rect x="802" y="148" width="346" height="48" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+ <text x="812" y="168" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#15803D">CH_L (MotL) = THR × W_thr + STEER × W_turn</text>
+ <text x="812" y="186" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#DC2626">CH_R (MotR) = THR × W_thr − STEER × W_turn</text>
+ <text x="802" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• Steer axis: RUD or AIL; option "Reverse Right Motor"</text>
+ <text x="802" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• In-place spin: at |THR| &lt;= 12% props counter-rotate</text>
+ <text x="812" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#334155">around hull center (live "ZERO-TURN PIVOT!" banner)</text>
+ <text x="802" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• Switch SW + FM0..8 enable/disable differential mixing</text>
+ <text x="802" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#92400E">• Pairs with Drive PRO: Twin-ESC Balance (CV10/11)</text>
+ <text x="812" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#475569">and Asymmetric Scale FWD Limiter (GV8) in Chapter 8.</text>
+ </svg>

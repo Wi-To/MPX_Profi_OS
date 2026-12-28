@@ -14,3 +14,5 @@ desktop.ini
 
 # Local deployment helpers
 deploy_wi-to_github.ps1
+auto_sync_github.ps1
+install_autosync_task.ps1

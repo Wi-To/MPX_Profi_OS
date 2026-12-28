@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <rect x="0" y="0" width="800" height="480" rx="14" fill="#1A1C20"/>
+  <rect x="1" y="1" width="798" height="478" rx="13" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="0" y="0" width="800" height="34" rx="14" fill="#0E0F12"/>
+  <rect x="0" y="18" width="800" height="16" fill="#0E0F12"/>
+  <line x1="0" y1="34" x2="800" y2="34" stroke="#30343A" stroke-width="1"/>
+  <text x="18" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#A5AAB2">MULTIPLEX</text>
+  <text x="400" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFCD00">PROFI TX 16 MASTER EDITION v30.0 [EN]</text>
+  <text x="752" y="22" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" text-anchor="end" fill="#46D75F">ETX / SD</text>
+  <circle cx="776" cy="17" r="7.5" fill="#FFCD00" stroke="#A5AAB2" stroke-width="1.4"/>
+  <rect x="16" y="40" width="768" height="298" rx="6" fill="#30343A"/>
+  <rect x="20" y="44" width="760" height="290" rx="3" fill="#C6D4C0"/>
+  
+  <text x="34" y="65" font-family="Consolas, Menlo, monospace" font-size="13.5" font-weight="700" fill="#161C18">&lt; S1:LIM 70%</text>
+  <text x="400" y="66" font-family="Consolas, Menlo, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#161C18">14:25:08</text>
+  <text x="766" y="65" font-family="Consolas, Menlo, monospace" font-size="13.5" font-weight="700" text-anchor="end" fill="#161C18">S2:JIB +4% &gt;</text>
+  <rect x="30" y="84" width="12" height="204" fill="none" stroke="#161C18" stroke-width="1.5"/>
+  <rect x="32" y="178" width="8" height="12" fill="#161C18"/>
+  <rect x="758" y="84" width="12" height="204" fill="none" stroke="#161C18" stroke-width="1.5"/>
+  <rect x="760" y="186" width="8" height="12" fill="#161C18"/>
+  <rect x="52" y="84" width="168" height="24" fill="#161C18"/>
+  <text x="60" y="101" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#C6D4C0">TX-BATT</text>
+  <text x="212" y="101" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="end" fill="#C6D4C0">PIN</text>
+  <text x="58" y="134" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#161C18">88%</text>
+  <rect x="118" y="120" width="58" height="16" fill="none" stroke="#161C18" stroke-width="2"/>
+  <rect x="121" y="123" width="46" height="10" fill="#161C18"/>
+  <rect x="176" y="125" width="5" height="6" fill="#161C18"/>
+  <text x="58" y="172" font-family="Consolas, monospace" font-size="26" font-weight="700" fill="#161C18">8.1V</text>
+  <text x="58" y="200" font-family="Consolas, monospace" font-size="12.5" fill="#161C18">Radio: 14h20</text>
+  <text x="58" y="218" font-family="Consolas, monospace" font-size="12" fill="#161C18">DIGI: UNLOCKED</text>
+  <rect x="230" y="80" width="340" height="28" fill="#161C18"/>
+  <text x="240" y="99" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#C6D4C0">TUGBOAT JANTAR (1:50)</text>
+  <text x="560" y="99" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="end" fill="#C6D4C0">L/S</text>
+  <text x="240" y="130" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#161C18">FM1^1 HARBOR MANEUVER</text>
+  <text x="240" y="156" font-family="Consolas, monospace" font-size="13.5" fill="#161C18">Model: 4h30 · Eng: 3h10</text>
+  <text x="240" y="182" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">CRSF / Custom · CRU 35%</text>
+  <text x="240" y="206" font-family="Consolas, monospace" font-size="12.5" fill="#161C18">EdgeTX LIVE · SD Modules 7/7</text>
+  <rect x="580" y="84" width="168" height="24" fill="#161C18"/>
+  <text x="588" y="101" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#C6D4C0">SENSORS</text>
+  <text x="588" y="130" font-family="Consolas, monospace" font-size="13" fill="#161C18">RxBt:</text>
+  <text x="742" y="130" font-family="Consolas, monospace" font-size="14.5" font-weight="700" text-anchor="end" fill="#161C18">5.2V</text>
+  <text x="588" y="154" font-family="Consolas, monospace" font-size="13" fill="#161C18">Link:</text>
+  <text x="742" y="154" font-family="Consolas, monospace" font-size="14.5" font-weight="700" text-anchor="end" fill="#161C18">99%</text>
+  <text x="588" y="178" font-family="Consolas, monospace" font-size="13" fill="#161C18">LiFe:</text>
+  <text x="742" y="178" font-family="Consolas, monospace" font-size="14.5" font-weight="700" text-anchor="end" fill="#161C18">3.28V/c</text>
+  <text x="588" y="202" font-family="Consolas, monospace" font-size="13" fill="#161C18">ETA:</text>
+  <text x="742" y="202" font-family="Consolas, monospace" font-size="14.5" font-weight="700" text-anchor="end" fill="#161C18">~24m</text>
+  <line x1="52" y1="234" x2="748" y2="234" stroke="#161C18" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="52" y="246" width="168" height="34" fill="none" stroke="#161C18" stroke-width="1.8"/>
+  <text x="136" y="268" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle" fill="#161C18">T1  0:06:12</text>
+  <rect x="228" y="246" width="168" height="34" fill="#161C18"/>
+  <text x="312" y="268" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#C6D4C0">LiFe 78% ~24m</text>
+  <rect x="404" y="246" width="168" height="34" fill="#161C18"/>
+  <text x="488" y="268" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle" fill="#C6D4C0">THR: ARMED</text>
+  <rect x="580" y="246" width="168" height="34" fill="none" stroke="#161C18" stroke-width="1.8"/>
+  <text x="664" y="268" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle" fill="#161C18">GPS: 14.2 kt</text>
+  <rect x="74" y="304" width="240" height="12" fill="none" stroke="#161C18" stroke-width="1.5"/>
+  <rect x="190" y="306" width="10" height="8" fill="#161C18"/>
+  <rect x="486" y="304" width="240" height="12" fill="none" stroke="#161C18" stroke-width="1.5"/>
+  <rect x="602" y="306" width="10" height="8" fill="#161C18"/>
+
+  <rect x="166" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="208" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">BATT</text><rect x="261" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="303" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">TEMP</text><rect x="356" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="398" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">FUEL</text><rect x="451" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="493" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">LINK</text><rect x="546" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="588" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">WARN</text>
+  <rect x="20.0" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="80.8" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">SETUP</text><rect x="147.5" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="208.2" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">CTRL</text><rect x="275.0" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="335.8" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">MIXER</text><rect x="402.5" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="463.2" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">SERVO</text><rect x="530.0" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="590.8" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">TIMER</text><rect x="657.5" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="718.2" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">MEMORY</text>
+  <rect x="20" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="87" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#EBF0F5">ASSIGN</text>
+  <rect x="162" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="229" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#EBF0F5">REV / CLR</text>
+  <rect x="304" y="424" width="192" height="40" rx="5" fill="#334155" stroke="#FFCD00" stroke-width="2"/>
+  <text x="400" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFCD00">ENTER / WHEEL</text>
+  <rect x="504" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="571" y="451" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#EBF0F5">−</text>
+  <rect x="646" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="713" y="451" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#EBF0F5">+</text>
+</svg>

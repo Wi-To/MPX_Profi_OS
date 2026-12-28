@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660">
+ <rect x="0" y="0" width="1200" height="660" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A">2. Map of 14 Live INFO Screens (v30.0 — Carousel − / +)</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Switch with Scroll Wheel, − / + keys, or tapping left/right edges · INFO 14 appears automatically when Sail Winch #10 is active</text>
+ <rect x="30" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="30" y="82" width="220" height="30" rx="8" fill="#1E3A8A"/>
+ <rect x="30" y="100" width="220" height="12" fill="#1E3A8A"/>
+ <text x="40" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 1</text>
+ <text x="140" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SYSTEM (Dashboard)</text>
+ <line x1="42" y1="142" x2="238" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="40" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">TX-BATT, Model, FM, 4 trims</text>
+ <text x="40" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Pills: T1, Race/mAh/ETA, THR, VR</text>
+ <rect x="260" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="260" y="82" width="220" height="30" rx="8" fill="#1E3A8A"/>
+ <rect x="260" y="100" width="220" height="12" fill="#1E3A8A"/>
+ <text x="270" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 2</text>
+ <text x="370" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">TIMERS (T1..T3)</text>
+ <line x1="272" y1="142" x2="468" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="270" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">3 live EdgeTX timers, mode,</text>
+ <text x="270" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">model time, radio time, alarm</text>
+ <rect x="490" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="490" y="82" width="220" height="30" rx="8" fill="#0F766E"/>
+ <rect x="490" y="100" width="220" height="12" fill="#0F766E"/>
+ <text x="500" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 3</text>
+ <text x="600" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SENSORS (Page 1)</text>
+ <line x1="502" y1="142" x2="698" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="500" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">RxBt, Link (RQly/RSSI), VFAS,</text>
+ <text x="500" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Curr, Fuel, Capa (3 or 6 in HD)</text>
+ <rect x="720" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="720" y="82" width="220" height="30" rx="8" fill="#0F766E"/>
+ <rect x="720" y="100" width="220" height="12" fill="#0F766E"/>
+ <text x="730" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 4</text>
+ <text x="830" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SENSORS (Page 2)</text>
+ <line x1="732" y1="142" x2="928" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="730" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Tmp1, Tmp2, RPM, Alt, VSpd, GSpd</text>
+ <text x="730" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(hold ENTER for MIN / MAX)</text>
+ <rect x="950" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="950" y="82" width="220" height="30" rx="8" fill="#0F766E"/>
+ <rect x="950" y="100" width="220" height="12" fill="#0F766E"/>
+ <text x="960" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 5</text>
+ <text x="1060" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SENSORS (Page 3)</text>
+ <line x1="962" y1="142" x2="1158" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="960" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Sensors #6–#8 in 3/page layout</text>
+ <text x="960" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(skipped in HD 6-sensor/page)</text>
+ <rect x="30" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+ <rect x="30" y="218" width="220" height="30" rx="8" fill="#334155"/>
+ <rect x="30" y="236" width="220" height="12" fill="#334155"/>
+ <text x="40" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 6</text>
+ <text x="140" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">TECHNIK-DISPLAY</text>
+ <line x1="42" y1="278" x2="238" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="40" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">TX V, ETX/UI v30.0, HW, RF/FS,</text>
+ <text x="40" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Mix/LS/SF &amp; SD Modules: 7/7</text>
+ <rect x="260" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="2"/>
+ <rect x="260" y="218" width="220" height="30" rx="8" fill="#9A3412"/>
+ <rect x="260" y="236" width="220" height="12" fill="#9A3412"/>
+ <text x="270" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 7</text>
+ <text x="370" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SERVO MONITOR (%)</text>
+ <line x1="272" y1="278" x2="468" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="270" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">CH1..CH16 numeric % or PWM µs</text>
+ <text x="270" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(REV/CLR or header: % &lt;-&gt; µs)</text>
+ <rect x="490" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="2"/>
+ <rect x="490" y="218" width="220" height="30" rx="8" fill="#9A3412"/>
+ <rect x="490" y="236" width="220" height="12" fill="#9A3412"/>
+ <text x="500" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 8</text>
+ <text x="600" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SERVO MONITOR (Bars)</text>
+ <line x1="502" y1="278" x2="698" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="500" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">16 vertical bars CH1..CH16</text>
+ <text x="500" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(988..1500..2012 µs / ±100%)</text>
+ <rect x="720" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#6B21A8" stroke-width="2"/>
+ <rect x="720" y="218" width="220" height="30" rx="8" fill="#6B21A8"/>
+ <rect x="720" y="236" width="220" height="12" fill="#6B21A8"/>
+ <text x="730" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 9</text>
+ <text x="830" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">60s TELEM GRAPH</text>
+ <line x1="732" y1="278" x2="928" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="730" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">60-second history (8 channels),</text>
+ <text x="730" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Min/Avg/Max (ASN=ch, REV=0)</text>
+ <rect x="950" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+ <rect x="950" y="218" width="220" height="30" rx="8" fill="#B45309"/>
+ <rect x="950" y="236" width="220" height="12" fill="#B45309"/>
+ <text x="960" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 10</text>
+ <text x="1060" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">MULTISWITCH v3</text>
+ <line x1="962" y1="278" x2="1158" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="960" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">4×2 grid [1-8]/[9-16], HW*,</text>
+ <text x="960" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Groups G1..G4, Slow, REV=OFF</text>
+ <rect x="30" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+ <rect x="30" y="354" width="276" height="30" rx="8" fill="#B45309"/>
+ <rect x="30" y="372" width="276" height="12" fill="#B45309"/>
+ <text x="40" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 11</text>
+ <rect x="242" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="270" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="168" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SCENES &amp; COLREG</text>
+ <line x1="42" y1="414" x2="294" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="40" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">6 scenes S1..S6 (cascade 0–2.0 s) +</text>
+ <text x="40" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">5 signals: 1K(P) 2K(L) 3K(W) 1D(!) SOS</text>
+ <rect x="318" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#0369A1" stroke-width="2"/>
+ <rect x="318" y="354" width="276" height="30" rx="8" fill="#0369A1"/>
+ <rect x="318" y="372" width="276" height="12" fill="#0369A1"/>
+ <text x="328" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 12</text>
+ <rect x="530" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="558" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="456" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SCALE GPS SPEED</text>
+ <line x1="330" y1="414" x2="582" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="328" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Scale 1:10..1:350, Froude/Linear,</text>
+ <text x="328" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Vmax, target, wake alert (ASN=kt/kmh)</text>
+ <rect x="606" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#15803D" stroke-width="2"/>
+ <rect x="606" y="354" width="276" height="30" rx="8" fill="#15803D"/>
+ <rect x="606" y="372" width="276" height="12" fill="#15803D"/>
+ <text x="616" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 13</text>
+ <rect x="818" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="846" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="744" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">START / LOGBOOK</text>
+ <line x1="618" y1="414" x2="870" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="616" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">6-item touch checklist, battery,</text>
+ <text x="616" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">ballast, prop, engine hrs &amp; service</text>
+ <rect x="894" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#4338CA" stroke-width="2"/>
+ <rect x="894" y="354" width="276" height="30" rx="8" fill="#4338CA"/>
+ <rect x="894" y="372" width="276" height="12" fill="#4338CA"/>
+ <text x="904" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 14</text>
+ <rect x="1106" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="1134" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="1032" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SAIL COURSES 4P</text>
+ <line x1="906" y1="414" x2="1158" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="904" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">4-course drum presets (GV7),</text>
+ <text x="904" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">jib micro-trim GV6, gust ease</text>
+ <rect x="30" y="502" width="1140" height="136" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+ <text x="50" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Contextual Keys on New INFO 11–14 Screens (v30.0):</text>
+ <text x="50" y="550" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 11 (Scenes &amp; COLREG): Touch/ENTER triggers Scene S1..S6 or COLREG/Morse signal; ASSIGN saves current MSW state to scene; REV = STOP/ALL OFF.</text>
+ <text x="50" y="572" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 12 (Scale GPS Speed): ASSIGN toggles display unit kt &lt;-&gt; km/h; REV/CLR resets recorded Vmax (both scale and true speed).</text>
+ <text x="50" y="594" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 13 (Checklist &amp; Logbook): Touch/ENTER checks off items 1..6; ASSIGN opens Logbook editor; REV/CLR resets all checkmarks for next run.</text>
+ <text x="50" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 14 (Sail Courses 4P): Touch/ENTER selects course (GV7) &amp; adjusts jib ± (GV6); ASSIGN toggles gust easing; REV/CLR zeros jib trim.</text>
+ </svg>

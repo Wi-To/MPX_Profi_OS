@@ -15,15 +15,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Package SD card ZIP and Manual
+      - name: Package SD card ZIP and Manuals (EN & PL)
         run: |
           TAG="${GITHUB_REF_NAME}"
           ZIP_NAME="Multiplex_PROFI_TX16_EdgeTX_${TAG}_MK2_MK3.zip"
-          HTML_NAME="PROFITX16_${TAG}_Instrukcja_Obslugi.html"
+          HTML_EN="PROFITX16_${TAG}_User_Manual_EN.html"
+          HTML_PL="PROFITX16_${TAG}_Instrukcja_Obslugi_PL.html"
           zip -r "$ZIP_NAME" SCRIPTS WIDGETS -x "*.luac" "*PTX16_*.cfg"
-          cp docs/index.html "$HTML_NAME"
+          cp docs/index.html "$HTML_EN"
+          if [ -f "docs/pl.html" ]; then
+            cp docs/pl.html "$HTML_PL"
+            echo "HTML_PL=$HTML_PL" >> "$GITHUB_ENV"
+          fi
           echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
-          echo "HTML_NAME=$HTML_NAME" >> "$GITHUB_ENV"
+          echo "HTML_EN=$HTML_EN" >> "$GITHUB_ENV"
           if [ -f "RELEASE_NOTES_${TAG}.md" ]; then
             echo "NOTES_FILE=RELEASE_NOTES_${TAG}.md" >> "$GITHUB_ENV"
           else
@@ -38,7 +43,8 @@ jobs:
           body_path: ${{ env.NOTES_FILE }}
           files: |
             ${{ env.ZIP_NAME }}
-            ${{ env.HTML_NAME }}
+            ${{ env.HTML_EN }}
+            ${{ env.HTML_PL }}
 
       - name: Create GitHub Release (auto notes)
         if: env.NOTES_FILE == ''
@@ -47,4 +53,5 @@ jobs:
           generate_release_notes: true
           files: |
             ${{ env.ZIP_NAME }}
-            ${{ env.HTML_NAME }}
+            ${{ env.HTML_EN }}
+            ${{ env.HTML_PL }}

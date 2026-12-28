@@ -1,0 +1,87 @@
+<svg width="1200" height="660" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660">
+ <defs>
+ <marker id="arr_v30_8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E293B"/></marker>
+ <marker id="arrAmb_v30_8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/></marker>
+ <marker id="arrGrn_v30_8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803D"/></marker>
+ </defs>
+ <rect x="0" y="0" width="1200" height="660" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">8. Modular Architecture v30.0: 7 PTX16_MODS + 15 SD Files + Full Backup 15/15</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Shared loadScript modules for Tool &amp; Widget · EdgeTX Resource Map (GV6..GV9, CV10..CV11, L08..L16)</text>
+ <rect x="24" y="78" width="420" height="486" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="24" y="78" width="420" height="26" rx="8" fill="#1E3A8A"/>
+ <rect x="24" y="92" width="420" height="12" fill="#1E3A8A"/>
+ <text x="38" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Active EdgeTX Model (Native Lua API)</text>
+ <rect x="34" y="114" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="44" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Model Name</text>
+ <text x="44" y="166" font-family="Consolas, monospace" font-size="10" fill="#334155">model.getInfo / setInfo</text>
+ <rect x="238" y="114" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="248" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Logic L01..L16</text>
+ <text x="248" y="166" font-family="Consolas, monospace" font-size="10" fill="#334155">L08..16: MPOS/BOW/TRN/SEQ</text>
+ <rect x="34" y="200" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="44" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Inputs</text>
+ <text x="44" y="252" font-family="Consolas, monospace" font-size="10" fill="#334155">L1..L6 D/R, Expo, SW, FM</text>
+ <rect x="238" y="200" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="248" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Special Func SF1..16</text>
+ <text x="248" y="252" font-family="Consolas, monospace" font-size="10" fill="#334155">NOT-AUS, Voice, Reset, Hap</text>
+ <rect x="34" y="286" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="44" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Mixers CH1..16</text>
+ <text x="44" y="338" font-family="Consolas, monospace" font-size="10" fill="#334155">MSW, MXA, Limit, Cruise</text>
+ <rect x="238" y="286" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="248" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Global Vars GV1..9</text>
+ <text x="248" y="338" font-family="Consolas, monospace" font-size="10" fill="#334155">GV6 Jib · GV7 Sail · GV8/9</text>
+ <rect x="34" y="372" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="44" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Outputs</text>
+ <text x="44" y="424" font-family="Consolas, monospace" font-size="10" fill="#334155">REV, Subtrim, Limits, PPM</text>
+ <rect x="238" y="372" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="248" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Flight Modes FM0..8</text>
+ <text x="248" y="424" font-family="Consolas, monospace" font-size="10" fill="#334155">Names, SW, Fade In/Out</text>
+ <rect x="34" y="458" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="44" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Curves CV1..16</text>
+ <text x="44" y="510" font-family="Consolas, monospace" font-size="10" fill="#334155">CV1..8 CPG · CV10/11 2×ESC</text>
+ <rect x="238" y="458" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+ <text x="248" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Timers &amp; Failsafe</text>
+ <text x="248" y="510" font-family="Consolas, monospace" font-size="10" fill="#334155">T1..T3 + INT/EXT Modules</text>
+ <rect x="470" y="78" width="214" height="122" rx="8" fill="#1A1C20" stroke="#FFCD00" stroke-width="2.5"/>
+ <text x="577" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#FFCD00">PROFI TX 16 CORE</text>
+ <text x="577" y="120" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">SW 3.30 · v30.0</text>
+ <line x1="486" y1="130" x2="668" y2="130" stroke="#475569" stroke-width="1"/>
+ <text x="577" y="148" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle" fill="#CBD5E1">TOOL: PROFITX16.lua</text>
+ <text x="577" y="165" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle" fill="#CBD5E1">WIDGET: main.lua</text>
+ <text x="577" y="186" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#46D75F">MkII 480×272 &amp; MkIII HD</text>
+ <rect x="470" y="214" width="214" height="350" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <rect x="470" y="214" width="214" height="26" rx="8" fill="#B45309"/>
+ <rect x="470" y="228" width="214" height="12" fill="#B45309"/>
+ <text x="577" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">PTX16_MODS/ (7/7 Modules)</text>
+ <rect x="480" y="248" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/><text x="488" y="264" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">l10n.lua</text><text x="488" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">DE / EN / PL Dictionaries</text>
+ <rect x="480" y="292" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/><text x="488" y="308" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">mxa.lua</text><text x="488" y="323" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Assistant 12× + Sail 4P</text>
+ <rect x="480" y="336" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/><text x="488" y="352" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">msw.lua</text><text x="488" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">MultiSwitch + Scenes + COLREG</text>
+ <rect x="480" y="380" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/><text x="488" y="396" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">log_grp.lua</text><text x="488" y="411" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Black Box + 60s Graph</text>
+ <rect x="480" y="424" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/><text x="488" y="440" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">pro_ext.lua</text><text x="488" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Auditor + Bat/Sag/ETA + Race</text>
+ <rect x="480" y="468" width="194" height="38" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/><text x="488" y="484" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">drive_pro.lua [NEW]</text><text x="488" y="499" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">FWD Limit + Cruise + 2×ESC</text>
+ <rect x="480" y="512" width="194" height="38" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/><text x="488" y="528" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">scale_ops.lua [NEW]</text><text x="488" y="543" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Froude GPS + Checklist + MTH</text>
+ <line x1="577" y1="200" x2="577" y2="212" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrAmb_v30_8)"/>
+ <line x1="446" y1="138" x2="468" y2="138" stroke="#1E293B" stroke-width="2.5" marker-start="url(#arr_v30_8)" marker-end="url(#arr_v30_8)"/>
+ <line x1="686" y1="138" x2="708" y2="138" stroke="#15803D" stroke-width="2.5" marker-start="url(#arrGrn_v30_8)" marker-end="url(#arrGrn_v30_8)"/>
+ <rect x="710" y="78" width="466" height="486" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="710" y="78" width="466" height="26" rx="8" fill="#0F766E"/>
+ <rect x="710" y="92" width="466" height="12" fill="#0F766E"/>
+ <text x="724" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">SD Card (/SCRIPTS/TOOLS/ — 15 .cfg Files)</text>
+ <rect x="718" y="110" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="127" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_SYS.cfg</text><text x="842" y="127" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Language, contrast, HD, sounds, alarms, clock, PIN</text>
+ <rect x="718" y="140" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="157" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_FS.cfg</text><text x="842" y="157" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">CH1..CH16 Failsafe table (per model)</text>
+ <rect x="718" y="170" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="187" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_DG.cfg</text><text x="842" y="187" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">DIGI S1 / S2 knob assignments (per model)</text>
+ <rect x="718" y="200" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="217" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_ADV.cfg</text><text x="842" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Sequencers (Gear/Doors/Motor) + MultiPos</text>
+ <rect x="718" y="229" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="246" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_VAR.cfg</text><text x="842" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Vario: sink rate, deadband, altitude step (m)</text>
+ <rect x="718" y="259" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="276" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_TRN.cfg</text><text x="842" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Trainer L/S: switch, channel order, Override</text>
+ <rect x="718" y="289" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="306" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_MXA.cfg</text><text x="842" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">12 Mixer Assistant templates + Sail 4P (v30)</text>
+ <rect x="718" y="319" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="336" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_FMV.cfg</text><text x="842" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Flight Mode FM0..FM8 voice/tone alerts</text>
+ <rect x="718" y="348" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="365" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_CHK.cfg</text><text x="842" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Boot SAFETY checklist rules (THR+4×SW)</text>
+ <rect x="718" y="378" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="395" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_LOG.cfg</text><text x="842" y="395" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Black Box — 10 sessions (+ tag R for race runs)</text>
+ <rect x="718" y="408" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="425" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_MSW.cfg</text><text x="842" y="425" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">MultiSwitch v3 PRO (HW*, G1..4, Scenes, COLREG)</text>
+ <rect x="718" y="438" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="455" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_EXT.cfg</text><text x="842" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Pack mAh/Chem/Sag + Race Timer + Pitch/Thr</text>
+ <rect x="718" y="468" width="450" height="26" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="726" y="485" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#92400E">PTX16_DRV.cfg</text><text x="842" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">NEW v30: FWD Limiter, Cruise, Twin-ESC Balance</text>
+ <rect x="718" y="497" width="450" height="26" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="726" y="514" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#92400E">PTX16_OPS.cfg</text><text x="842" y="514" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">NEW v30: Scale GPS, Checklist, Logbook &amp; MTH</text>
+ <rect x="718" y="527" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="726" y="544" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_STAT.cfg</text><text x="842" y="544" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Model runtime &amp; total radio operating time</text>
+ <rect x="24" y="580" width="1152" height="60" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <text x="44" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400E">FULL PROFILE BACKUP (15/15 files): PTX16_BKP.cfg | SAFETY AUDITOR (8 live checks): MEMORY &gt; Safety Auditor</text>
+ <text x="44" y="625" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#334155">SETUP → Language &amp; Backup → "Export Full UI -&gt; SD" / "Import Full UI &lt;- SD" (confirm REV/CLR) — 100% TX16S MkII &lt;-&gt; MkIII migration.</text>
+ </svg>

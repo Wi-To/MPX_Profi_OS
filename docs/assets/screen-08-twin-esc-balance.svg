@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <rect x="0" y="0" width="800" height="480" rx="14" fill="#1A1C20"/>
+  <rect x="1" y="1" width="798" height="478" rx="13" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="0" y="0" width="800" height="34" rx="14" fill="#0E0F12"/>
+  <rect x="0" y="18" width="800" height="16" fill="#0E0F12"/>
+  <line x1="0" y1="34" x2="800" y2="34" stroke="#30343A" stroke-width="1"/>
+  <text x="18" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#A5AAB2">MULTIPLEX</text>
+  <text x="400" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFCD00">PROFI TX 16 MASTER EDITION v30.0 [EN]</text>
+  <text x="752" y="22" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" text-anchor="end" fill="#46D75F">ETX / SD</text>
+  <circle cx="776" cy="17" r="7.5" fill="#FFCD00" stroke="#A5AAB2" stroke-width="1.4"/>
+  <rect x="16" y="40" width="768" height="298" rx="6" fill="#30343A"/>
+  <rect x="20" y="44" width="760" height="290" rx="3" fill="#C6D4C0"/>
+  
+  <text x="34" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#161C18">Servo &gt; Twin-ESC Balance (CV10 / CV11)</text>
+  <line x1="30" y1="74" x2="770" y2="74" stroke="#161C18" stroke-width="2"/>
+  <text x="38" y="99" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">&lt;- Back</text><text x="456" y="99" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18"></text><text x="38" y="129" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">Left Motor (CH)</text><text x="456" y="129" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">CH1</text><text x="38" y="159" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">Right Motor (CH)</text><text x="456" y="159" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">CH2</text><rect x="30" y="170" width="434" height="27" fill="#161C18"/><text x="38" y="189" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#C6D4C0">Fwd Balance (-25..+25%)</text><text x="456" y="189" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#C6D4C0">+6%</text><text x="38" y="219" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">Rev Balance (-35..+35%)</text><text x="456" y="219" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">-12%</text><text x="38" y="249" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">Deadband Left (0..15%)</text><text x="456" y="249" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">3%</text><text x="38" y="279" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">Deadband Right (0..15%)</text><text x="456" y="279" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">4%</text><text x="38" y="309" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">+ APPLY CV10/11 -&gt; ETX</text><text x="456" y="309" font-family="Consolas, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">ETX</text>
+  <rect x="478" y="84" width="286" height="236" fill="none" stroke="#161C18" stroke-width="2"/>
+  <rect x="482" y="88" width="278" height="26" fill="#161C18"/>
+  <text x="621" y="106" font-family="Consolas, monospace" font-size="13.5" font-weight="700" text-anchor="middle" fill="#C6D4C0">L:CH1  R:CH2  [LIVE]</text>
+  <rect x="490" y="124" width="22" height="126" fill="none" stroke="#161C18" stroke-width="1.6"/>
+  <line x1="488" y1="187" x2="514" y2="187" stroke="#161C18" stroke-width="1.6"/>
+  <rect x="493" y="146" width="16" height="41" fill="#161C18"/>
+  <rect x="730" y="124" width="22" height="126" fill="none" stroke="#161C18" stroke-width="1.6"/>
+  <line x1="728" y1="187" x2="754" y2="187" stroke="#161C18" stroke-width="1.6"/>
+  <rect x="733" y="150" width="16" height="37" fill="#161C18"/>
+  <rect x="524" y="124" width="194" height="126" fill="none" stroke="#161C18" stroke-width="1.6"/>
+  <line x1="524" y1="187" x2="718" y2="187" stroke="#161C18" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="621" y1="124" x2="621" y2="250" stroke="#161C18" stroke-width="1" stroke-dasharray="3,3"/>
+  <polyline points="528,244 574,215 615,187 627,187 668,158 714,128" fill="none" stroke="#161C18" stroke-width="2.5"/>
+  <polyline points="528,232 574,209 614,187 628,187 668,162 714,136" fill="none" stroke="#161C18" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="621" y="276" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">FWD:+6%  REV:-12%</text>
+  <text x="621" y="302" font-family="Consolas, monospace" font-size="12.5" text-anchor="middle" fill="#161C18">DB L:3% R:4% (CV10/11)</text>
+
+  <rect x="166" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="208" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">BATT</text><rect x="261" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="303" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">TEMP</text><rect x="356" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="398" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">FUEL</text><rect x="451" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="493" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">LINK</text><rect x="546" y="346" width="84" height="22" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/><text x="588" y="361" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#8E99A8">WARN</text>
+  <rect x="20.0" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="80.8" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">SETUP</text><rect x="147.5" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="208.2" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">CTRL</text><rect x="275.0" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="335.8" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">MIXER</text><rect x="402.5" y="378" width="121.5" height="38" rx="5" fill="#FFCD00" stroke="#FFCD00" stroke-width="1.2"/><text x="463.2" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">SERVO</text><rect x="530.0" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="590.8" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">TIMER</text><rect x="657.5" y="378" width="121.5" height="38" rx="5" fill="#22252A" stroke="#475569" stroke-width="1.2"/><text x="718.2" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">MEMORY</text>
+  <rect x="20" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="87" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#EBF0F5">ASSIGN</text>
+  <rect x="162" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="229" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#EBF0F5">REV / CLR</text>
+  <rect x="304" y="424" width="192" height="40" rx="5" fill="#334155" stroke="#FFCD00" stroke-width="2"/>
+  <text x="400" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle" fill="#FFCD00">ENTER / WHEEL</text>
+  <rect x="504" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="571" y="451" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#EBF0F5">−</text>
+  <rect x="646" y="424" width="134" height="40" rx="5" fill="#22252A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="713" y="451" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#EBF0F5">+</text>
+</svg>

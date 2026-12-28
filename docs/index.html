@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>MULTIPLEX PROFI TX 16 Master Edition v30.0 — Instrukcja obsługi</title>
+ <style>
+ :root {
+ --bg: #F8FAFC; --surface: #FFFFFF; --surface-alt: #F1F5F9;
+ --border: #CBD5E1; --border-soft: #E2E8F0;
+ --text: #0F172A; --text-muted: #475569;
+ --header-bg: #14161A; --header-text: #F8FAFC;
+ --accent: #FFCD00; --primary: #1E3A8A; --primary-soft: #EFF6FF;
+ --teal: #0F766E; --teal-soft: #F0FDFA;
+ --code-bg: #EEF2F6; --code-fg: #0F172A;
+ --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+ --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+ --font-mono: "Cascadia Code", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+ --sidebar-w: 294px; --topbar-h: 62px;
+ }
+ [data-theme="dark"] {
+ --bg: #0D1117; --surface: #161B22; --surface-alt: #1F2630;
+ --border: #30363D; --border-soft: #262C36;
+ --text: #E6EDF3; --text-muted: #9BA7B4;
+ --header-bg: #090C10; --header-text: #F8FAFC;
+ --primary: #60A5FA; --primary-soft: #172554;
+ --teal: #2DD4BF; --teal-soft: #112A2A;
+ --code-bg: #21262D; --code-fg: #F0F6FC;
+ --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+ }
+ * { box-sizing: border-box; }
+ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 20px); }
+ body { margin: 0; font-family: var(--font-sans); font-size: 15.5px; line-height: 1.65; color: var(--text); background: var(--bg); }
+ .topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h); background: var(--header-bg); color: var(--header-text); border-bottom: 3px solid var(--accent); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; z-index: 100; gap: 12px; }
+ .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+ .menu-toggle { display: none; background: #23272F; color: #FFFFFF; border: 1px solid #475569; border-radius: 6px; padding: 6px 10px; font-size: 16px; cursor: pointer; }
+ .brand-led { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(255, 205, 0, 0.7); flex-shrink: 0; }
+ .brand-title { display: flex; flex-direction: column; line-height: 1.15; overflow: hidden; }
+ .brand-title strong { font-size: 15px; letter-spacing: 0.4px; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .brand-title span { font-size: 11.5px; color: #94A3B8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ .search-wrap { position: relative; display: flex; align-items: center; }
+ .search-wrap input { width: 220px; padding: 7px 28px 7px 11px; border-radius: 6px; border: 1px solid #334155; background: #1E232B; color: #F8FAFC; font-size: 13px; outline: none; transition: border-color 0.15s, width 0.2s; }
+ .search-wrap input:focus { border-color: var(--accent); width: 270px; }
+ .search-clear { position: absolute; right: 6px; background: none; border: none; color: #94A3B8; cursor: pointer; font-size: 14px; display: none; }
+ .btn { background: #232830; color: #F8FAFC; border: 1px solid #475569; border-radius: 6px; padding: 7px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+ .btn:hover { border-color: var(--accent); color: var(--accent); }
+ .btn-accent { background: var(--accent); color: #0F172A; border-color: var(--accent); }
+ .btn-accent:hover { background: #FACC15; color: #0F172A; }
+ .layout { display: flex; padding-top: var(--topbar-h); min-height: 100vh; }
+ .sidebar { position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; padding: 18px 14px 28px; z-index: 90; }
+ .toc-head { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text-muted); font-weight: 700; margin: 0 8px 10px; }
+ .toc-list { list-style: none; padding: 0; margin: 0; }
+ .toc-list li { margin-bottom: 3px; }
+ .toc-list a { display: block; padding: 6.5px 10px; border-radius: 6px; text-decoration: none; color: var(--text); font-size: 12.8px; font-weight: 500; border-left: 3px solid transparent; transition: background 0.15s, border-color 0.15s; }
+ .toc-list a:hover { background: var(--surface-alt); }
+ .toc-list a.active { background: var(--primary-soft); color: var(--primary); border-left-color: var(--primary); font-weight: 700; }
+ .toc-sub { list-style: none; padding-left: 14px; margin: 2px 0 6px; }
+ .toc-sub a { font-size: 11.8px; color: var(--text-muted); padding: 3.5px 10px; }
+ .toc-meta { margin-top: 16px; padding: 12px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); }
+ .toc-meta strong { color: var(--text); display: block; margin-bottom: 4px; }
+ .content { margin-left: var(--sidebar-w); flex: 1; padding: 28px 34px 64px; max-width: 1120px; }
+ .hero { background: linear-gradient(135deg, #14161A 0%, #1E293B 100%); color: #F8FAFC; border-radius: 12px; padding: 28px 32px; border-left: 6px solid var(--accent); margin-bottom: 26px; box-shadow: var(--shadow); }
+ .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+ .badge { display: inline-block; padding: 3px 9px; border-radius: 4px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.12); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.18); }
+ .badge-yel { background: var(--accent); color: #0F172A; border-color: var(--accent); }
+ .badge-grn { background: #166534; color: #DCFCE7; border-color: #22C55E; }
+ .hero h1 { margin: 0 0 8px; font-size: 27px; letter-spacing: 0.2px; color: #FFFFFF; }
+ .hero p { margin: 0; color: #CBD5E1; font-size: 15px; max-width: 860px; }
+ section.chapter { background: var(--surface); border: 1px solid var(--border-soft); border-radius: 10px; padding: 26px 30px; margin-bottom: 22px; box-shadow: var(--shadow); }
+ section.chapter.hidden-by-search { display: none; }
+ h2 { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px solid var(--border-soft); font-size: 21px; color: var(--text); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+ .sec-num { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; border-radius: 6px; background: var(--header-bg); color: var(--accent); font-family: var(--font-mono); font-size: 14px; font-weight: 700; padding: 0 6px; }
+ h3 { margin: 22px 0 10px; font-size: 16.5px; color: var(--primary); }
+ p { margin: 0 0 12px; }
+ ul, ol { margin: 0 0 14px; padding-left: 22px; }
+ li { margin-bottom: 6px; }
+ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); color: var(--code-fg); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-soft); }
+ .callout { padding: 13px 16px; border-radius: 8px; margin: 14px 0 16px; border-left: 4px solid var(--primary); background: var(--primary-soft); font-size: 14px; }
+ .callout-warn { border-left-color: #D97706; background: rgba(245, 158, 11, 0.10); }
+ .callout-danger { border-left-color: #DC2626; background: rgba(220, 38, 38, 0.09); }
+ .callout-ok { border-left-color: var(--teal); background: var(--teal-soft); }
+ .project-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+ .stat-card { border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 11px 14px; background: var(--surface-alt); }
+ .stat-card.stat-accent { border-left-color: #D97706; }
+ .stat-card.stat-teal { border-left-color: var(--teal); }
+ .stat-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); font-weight: 700; margin-bottom: 4px; }
+ .stat-val { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--text); }
+ .stat-note { font-size: 11.8px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+ .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: 8px; }
+ table { width: 100%; border-collapse: collapse; font-size: 14px; }
+ th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+ th { background: var(--surface-alt); font-weight: 700; color: var(--text); font-size: 13px; white-space: nowrap; }
+ tr:last-child td { border-bottom: none; }
+ tbody tr:hover { background: rgba(148, 163, 184, 0.08); }
+ .tag-new { display: inline-block; background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 4px; vertical-align: middle; margin-left: 4px; }
+ .svg-figure { margin: 18px 0 22px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #FFFFFF; cursor: zoom-in; transition: box-shadow 0.15s, border-color 0.15s; }
+ .svg-figure:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(30, 58, 138, 0.12); }
+ .svg-stage { padding: 10px; background: #FFFFFF; display: flex; justify-content: center; }
+ .svg-stage svg { width: 100%; height: auto; display: block; max-width: 100%; }
+ .svg-figure figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 14px; background: var(--surface-alt); border-top: 1px solid var(--border-soft); font-size: 12.5px; color: var(--text-muted); }
+ .fig-cap-text { font-weight: 600; color: var(--text); }
+ .fig-zoom-hint { font-family: var(--font-mono); font-size: 11px; color: var(--primary); white-space: nowrap; }
+ .led-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+ .led-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--surface-alt); }
+ .led-pill { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #DC2626; color: #FFFFFF; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
+ .led-card p { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+ .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+ .chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
+ .chip.active { background: var(--header-bg); color: var(--accent); border-color: var(--header-bg); }
+ .lightbox { position: fixed; inset: 0; background: rgba(9, 12, 16, 0.88); z-index: 999; display: none; flex-direction: column; padding: 18px; }
+ .lightbox.open { display: flex; }
+ .lb-bar { display: flex; justify-content: space-between; align-items: center; color: #F8FAFC; padding: 0 4px 12px; gap: 12px; }
+ .lb-title { font-weight: 700; font-size: 14px; color: var(--accent); }
+ .lb-body { flex: 1; background: #FFFFFF; border-radius: 10px; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 14px; }
+ .lb-body svg { width: 100%; height: auto; max-height: 85vh; }
+ .search-banner { display: none; background: var(--primary-soft); border: 1px solid var(--primary); color: var(--text); padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13.5px; justify-content: space-between; align-items: center; }
+ .search-banner.show { display: flex; }
+ footer { text-align: center; font-size: 12.5px; color: var(--text-muted); padding: 16px 0 6px; }
+ @media (max-width: 960px) {
+ .menu-toggle { display: inline-flex; }
+ .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; box-shadow: 4px 0 20px rgba(0,0,0,0.25); }
+ .sidebar.open { transform: translateX(0); }
+ .content { margin-left: 0; padding: 20px 16px 48px; }
+ .search-wrap input { width: 140px; }
+ .search-wrap input:focus { width: 180px; }
+ section.chapter { padding: 20px 18px; }
+ .fig-zoom-hint { display: none; }
+ }
+ @media print {
+ :root { --bg: #FFFFFF; --surface: #FFFFFF; --surface-alt: #F8FAFC; --text: #0F172A; --text-muted: #475569; --border: #CBD5E1; }
+ .topbar, .sidebar, .lightbox, .filter-bar, .fig-zoom-hint, .search-banner { display: none !important; }
+ .layout { display: block; padding-top: 0; }
+ .content { margin-left: 0; padding: 0; max-width: 100%; }
+ section.chapter { box-shadow: none; border: none; border-bottom: 1px solid #CBD5E1; border-radius: 0; padding: 14px 0; }
+ section.chapter.hidden-by-search { display: block !important; }
+ .svg-figure, .table-wrap, .callout, .project-stats { break-inside: avoid; page-break-inside: avoid; }
+ .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ }
+ </style>
+</head>
+<body>
+ <header class="topbar">
+ <div class="brand">
+ <button class="menu-toggle" id="btnMenu" aria-label="Spis treści">☰</button>
+ <span class="brand-led" aria-hidden="true"></span>
+ <div class="brand-title">
+ <strong>MULTIPLEX PROFI TX 16 MASTER EDITION</strong>
+ <span>Instrukcja obsługi SW 3.30 · v30.0 (7/7 modułów) · TX16S MkII &amp; MkIII</span>
+ </div>
+ </div>
+ <div class="top-actions">
+ <div class="search-wrap">
+ <input type="search" id="searchInput" placeholder="Szukaj w instrukcji... (Ctrl+K)" autocomplete="off">
+ <button class="search-clear" id="searchClear" title="Wyczyść">✕</button>
+ </div>
+ <button class="btn" id="btnTheme" title="Przełącz motyw jasny / ciemny">🌙 Ciemny</button>
+ <button class="btn btn-accent" id="btnPrint" title="Drukuj lub zapisz jako PDF">🖨 Drukuj / PDF</button>
+ </div>
+ </header>
+
+ <div class="layout">
+ <aside class="sidebar" id="sidebar">
+ <div class="toc-head">Spis treści (v30.0)</div>
+ <ul class="toc-list" id="tocList">
+ <li>
+ <a href="#sec-1">1. Wprowadzenie i nowości v30.0</a>
+ <ul class="toc-sub">
+ <li><a href="#sec-1-about">1.1. O systemie — start i czas prac</a></li>
+ </ul>
+ </li>
+ <li><a href="#sec-2">2. Instalacja 7/7 i czyszczenie *.luac</a></li>
+ <li><a href="#sec-3">3. Interfejs, LED i klawiatura</a></li>
+ <li><a href="#sec-4">4. 14 ekranów INFO (1..14)</a></li>
+ <li>
+ <a href="#sec-5">5. 6 głównych menu</a>
+ <ul class="toc-sub">
+ <li><a href="#m-setup">5.1. USTAW. (SETUP)</a></li>
+ <li><a href="#m-geber">5.2. DRAZKI (GEBER)</a></li>
+ <li><a href="#m-mixer">5.3. MIKSER (MIXER)</a></li>
+ <li><a href="#m-servo">5.4. SERWO (SERVO)</a></li>
+ <li><a href="#m-timer">5.5. STOPER (TIMER)</a></li>
+ <li><a href="#m-mem">5.6. PAMIEC (MEMORY)</a></li>
+ </ul>
+ </li>
+ <li><a href="#sec-6">6. MultiSwitch v3: Sceny &amp; COLREG</a></li>
+ <li>
+ <a href="#sec-7">7. D/R, Pitch/Gaz, Asystent 12× &amp; Żagle 4P</a>
+ <ul class="toc-sub">
+ <li><a href="#sec-7-zt">7.3.1. Schemat #8 Klon &amp; #9 Zero-Turn</a></li>
+ </ul>
+ </li>
+ <li><a href="#sec-8">8. Napęd PRO: Limit, Tempomat &amp; 2×ESC</a></li>
+ <li><a href="#sec-9">9. Audytor, Pakiet/Sag/ETA, GPS &amp; Metryczka</a></li>
+ <li><a href="#sec-10">10. Moduły 7/7, Zasoby, 15 plików &amp; Backup</a></li>
+ <li><a href="#sec-11">11. Ściągawka skrótów klawiszy</a></li>
+ <li><a href="#sec-12">12. FAQ i diagnostyka</a></li>
+ </ul>
+ <div class="toc-meta">
+ <strong>Wersja dokumentacji</strong>
+ PROFI TX 16 ME · <code>v30.0</code><br>
+ Start projektu: <code>13.12.2026 23:00</code><br>
+ Czas projektu: <code>167h 42m</code> (SD: <code>7h 02m</code>)<br>
+ 7 modułów <code>PTX16_MODS</code><br>
+ 14 ekranów INFO · 15 plików SD<br>
+ 8 osadzonych schematów SVG<br>
+ Offline HTML5 + Print/PDF
+ </div>
+ </aside>
+
+ <main class="content">
+ <div class="search-banner" id="searchBanner">
+ <span id="searchSummary"></span>
+ <button class="btn" id="searchResetBtn">Pokaż wszystko</button>
+ </div>
+
+ <div class="hero">
+ <div class="hero-badges">
+ <span class="badge badge-yel">SW 3.30 · v30.0</span>
+ <span class="badge badge-grn">TX16S MkII (480×272) &amp; MkIII (800×480 HD)</span>
+ <span class="badge">7× PTX16_MODS</span>
+ <span class="badge">14 ekranów INFO</span>
+ <span class="badge">PL / DE / EN</span>
+ <span class="badge">Backup 15/15</span>
+ </div>
+ <h1>MULTIPLEX PROFI TX 16 Master Edition v30.0</h1>
+ <p>Kompletna instrukcja obsługi modularnego podsystemu EdgeTX obejmująca poprawione skalowanie 480×272 (TX16S MkII), MultiSwitch v3 PRO ze Scenami S1..S6 i generatorem COLREG/Morse, Napęd PRO (Ogranicznik makietowy FWD, Tempomat, Balans 2×ESC), Pamięć 4 kursów żagla (INFO 14), Profile pakietów z filtrem przysiadu i ETA, Prędkość makietową GPS (Froude/Liniowy) oraz Checklistę przedstartową z Metryczką i Motogodzinami.</p>
+ </div>
+
+ <!-- ROZDZIAŁ 1 -->
+ <section class="chapter" id="sec-1">
+ <h2><span class="sec-num">01</span> Wprowadzenie i nowości wersji v30.0</h2>
+ <p>Podsystem <strong>MULTIPLEX PROFI TX 16 Master Edition v30.0</strong> odwzorowuje ergonomię, logikę menu oraz ekrany informacyjne nadajnika Multiplex PROFI TX 16 na aparaturach <strong>RadioMaster TX16S MkII</strong> i <strong>TX16S MkIII</strong> pod kontrolą EdgeTX. Wszystkie parametry sterowania zapisywane są <strong>na żywo przez natywne API Lua bezpośrednio w pamięci aktywnego modelu EdgeTX</strong>.</p>
+
+ <h3 id="sec-1-about">1.1. O systemie — start projektu i czas prac</h3>
+ <div class="project-stats">
+ <div class="stat-card">
+ <div class="stat-label">Start projektu</div>
+ <div class="stat-val">13.12.2026, 23:00</div>
+ <div class="stat-note">Oficjalny start prac nad projektem od początku pierwszej sesji czatu (v1.0).</div>
+ </div>
+ <div class="stat-card stat-accent">
+ <div class="stat-label">Łączny czas projektu</div>
+ <div class="stat-val">167 godz. 42 min</div>
+ <div class="stat-note">6 dni, 23 godz. 42 min (13.12.2026 23:00 – 20.12.2026 22:42 · rozwój od v1.0 do v30.0).</div>
+ </div>
+ <div class="stat-card stat-teal">
+ <div class="stat-label">Czas pracy skryptu (SD)</div>
+ <div class="stat-val">7 godz. 02 min</div>
+ <div class="stat-note">Zarejestrowany czas radia w <code>PTX16_STAT.cfg</code> (<code>RADIO=25340 s</code>).</div>
+ </div>
+ <div class="stat-card">
+ <div class="stat-label">Aktualizacja instrukcji</div>
+ <div class="stat-val">20.12.2026, 22:42</div>
+ <div class="stat-note">Wydanie HTML5 v30.0 · 7/7 modułów · 8 osadzonych schematów SVG.</div>
+ </div>
+ </div>
+ <ul>
+ <li><strong>[0] Poprawka skalowania 480×272 (TX16S MkII):</strong> <span class="tag-new">v30.0</span> usunięto 15 kolizji czcionek w trybie 480×272 (<code>GFX.fSmlB = BOLD</code>, <code>GFX.fMidB = MIDSIZE</code>, dynamiczne <code>GFX.fTiny</code> we wszystkich 7 modułach oraz bezpieczny viewport dla pełnoekranowego widżetu).</li>
+ <li><strong>[1] MultiSwitch Sceny &amp; Kaskada (<code>INFO 11</code>):</strong> <span class="tag-new">v30.0</span> 6 programowalnych scen <code>S1..S6</code> (<code>DZIEN</code>, <code>NOC</code>, <code>PORT</code>, <code>AKCJA</code>, <code>ALARM</code>, <code>WYLACZ</code>) z regulowaną kaskadą rozruchową <code>0.0–2.0 s</code>, zapisem „migawki” jednym klawiszem <code>PRZYP.</code> i wyzwalaniem z przełączników HW.</li>
+ <li><strong>[2] Generator sygnałów COLREG / Morse (<code>INFO 11</code>):</strong> <span class="tag-new">v30.0</span> 5 wbudowanych sekwencji (<code>1K(P)</code>, <code>2K(L)</code>, <code>3K(W)</code>, <code>1D(!)</code>, <code>SOS</code>) kluczujących wybraną funkcję MultiSwitch (np. syrenę/lampę) bezpośrednio w PWM z regulacją czasu kropki i odsłuchem w radiu.</li>
+ <li><strong>[3] Ogranicznik makietowy FWD + Tempomat (<code>DRAZKI → Napęd PRO</code>):</strong> <span class="tag-new">v30.0</span> regulowany limit gazu naprzód na <code>GV8</code> (<code>30..100%</code> ręcznie lub pokrętłem) przy zachowaniu <strong>100% mocy na wstecznym</strong> do awaryjnego hamowania + Tempomat marszowy na <code>GV9</code> z natychmiastowym rozłączeniem przy <code>THR &lt; −15%</code> lub <code>NOT-AUS</code>.</li>
+ <li><strong>[4] Balans napędu 2-śrubowego (<code>SERWO → Balans 2×ESC</code>):</strong> <span class="tag-new">v30.0</span> niezależna korekta prostoliniowości dla biegu naprzód (<code>±25%</code>) i wstecz (<code>±35%</code>) oraz osobna martwa strefa lewego/prawego ESC (<code>0..15%</code>) zapisywana jako 9-punktowe krzywe <code>CV10 / CV11</code>.</li>
+ <li><strong>[5] Pamięć 4 kursów żagla (<code>MIKSER → Asystent #10</code> + <code>INFO 14</code>):</strong> <span class="tag-new">v30.0</span> 4 kursy <code>BEJD / POLW / BAKS / FORD</code> na <code>GV7</code>, mikro-trym foka na <code>GV6</code>, płynny powrót po szkwale (<code>Slow Down</code>) i dedykowany panel dotykowy <code>INFO 14</code>.</li>
+ <li><strong>[6] Profile pakietów + Kompensacja przysiadu + ETA (<code>USTAW. → Czujniki → Pakiet mAh</code>):</strong> <span class="tag-new">v30.0</span> chemie <code>LiPo / LiFe / Pb / NiMH</code>, autodetekcja liczby cel, filtr przysiadu napięcia <code>0..10 s</code> (eliminacja fałszywych alarmów pod obciążeniem), średni prąd oraz szacowany czas pływania/lotu <code>ETA</code>.</li>
+ <li><strong>[7] Prędkość makietowa GPS (<code>STOPER → Prędkość GPS</code> + <code>INFO 12</code>):</strong> <span class="tag-new">v30.0</span> 12 skal <code>1:10..1:350</code>, prawo Froude’a (<code>√S</code> dla statków) lub liniowe (<code>S</code>), rekordy <code>Vmax</code> i alarm przekroczenia prędkości makietowej celu.</li>
+ <li><strong>[8] Checklista przedstartowa + Metryczka + Motogodziny (<code>PAMIEC → Metryczka</code> + <code>INFO 13</code>):</strong> <span class="tag-new">v30.0</span> 6 dotykowych punktów (4 szablony: NS, NSS, Samolot, Uwięź), notatki pakiet/balast/śruba, licznik motogodzin z interwałem serwisu oraz pełny backup <strong>15/15 plików</strong> (<code>+ PTX16_DRV.cfg</code>, <code>+ PTX16_OPS.cfg</code>).</li>
+ </ul>
+ </section>
+
+ <!-- ROZDZIAŁ 2 -->
+ <section class="chapter" id="sec-2">
+ <h2><span class="sec-num">02</span> Instalacja modularna (7/7) i pierwszy start</h2>
+ <div class="callout callout-danger">
+ <strong>OBOWIĄZKOWY KROK PRZY AKTUALIZACJI (v29 → v30):</strong> przed skopiowaniem nowych plików <strong>usuń wszystkie stare pliki skompilowane <code>*.luac</code></strong> z katalogów <code>/SCRIPTS/TOOLS/</code>, <code>/SCRIPTS/TOOLS/PTX16_MODS/</code> oraz <code>/WIDGETS/PROFITX16/</code>! EdgeTX potrafi uruchamiać przestarzały plik <code>.luac</code> mimo wgrania nowszego <code>.lua</code>.
+ </div>
+ <h3>2.1. Struktura plików na karcie SD <span class="tag-new">7/7 MODUŁÓW</span></h3>
+ <ol>
+ <li>Podłącz aparaturę TX16S MkII/MkIII do komputera (USB Storage) lub wyjmij kartę microSD.</li>
+ <li>Usuń wszystkie stare pliki <code>*.luac</code> w folderach <code>/SCRIPTS/TOOLS/</code>, <code>/SCRIPTS/TOOLS/PTX16_MODS/</code> i <code>/WIDGETS/PROFITX16/</code>.</li>
+ <li>Rozpakuj archiwum <code>Multiplex_PROFI_TX16_EdgeTX_v30_0_MK2_MK3.zip</code> i skopiuj katalogi <code>SCRIPTS</code> oraz <code>WIDGETS</code> do katalogu głównego karty SD:
+ <ul>
+ <li><code>/SCRIPTS/TOOLS/PROFITX16.lua</code> — rdzeń Tool Script (menu <code>SYS → Tools</code>).</li>
+ <li><code>/WIDGETS/PROFITX16/main.lua</code> — rdzeń Fullscreen Widget na ekran główny EdgeTX.</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/l10n.lua</code> — słowniki wielojęzyczne DE / EN / PL i tablice <code>L10N</code>.</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/mxa.lua</code> — Asystent Mikserów v2 (12 szablonów) + Pamięć 4 kursów żagla (<code>INFO 14</code>).</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/msw.lua</code> — MultiSwitch 8–16 v3 PRO + Sceny S1..S6 + COLREG/Morse (<code>INFO 10–11</code>).</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/log_grp.lua</code> — Czarna skrzynka (10 sesji) + Wykres telemetrii 60 s (<code>INFO 9</code>).</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/pro_ext.lua</code> — Audytor + Profile pakietów/Sag/ETA + Stoper zawodniczy + Krzywe Pitch/Gaz.</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/drive_pro.lua</code> <span class="tag-new">v30.0</span> — Napęd PRO: Ogranicznik FWD (<code>GV8</code>), Tempomat (<code>GV9</code>) i Balans 2×ESC (<code>CV10/11</code>).</li>
+ <li><code>/SCRIPTS/TOOLS/PTX16_MODS/scale_ops.lua</code> <span class="tag-new">v30.0</span> — Prędkość makietowa GPS (<code>INFO 12</code>) + Checklista/Metryczka/Motogodziny (<code>INFO 13</code>).</li>
+ </ul>
+ </li>
+ <li>Odłącz bezpiecznie kartę SD i uruchom radio. Poprawne załadowanie potwierdza wpis <strong><code>Moduly SD: 7/7</code></strong> na ekranie <code>INFO 6</code> (Technik-Display).</li>
+ </ol>
+ <div class="callout callout-ok">
+ <strong>Kompatybilność wsteczna:</strong> wszystkie dotychczasowe pliki konfiguracyjne <code>PTX16_*.cfg</code> z wersji v28.7 / v29.0 są w 100% zgodne i zostaną odczytane automatycznie. Nowe pliki <code>PTX16_DRV.cfg</code> i <code>PTX16_OPS.cfg</code> utworzą się przy pierwszym zapisie ustawień v30.0.
+ </div>
+
+ <h3>2.2. Uruchamianie (Tool Script vs Fullscreen Widget) i sekwencja startowa</h3>
+ <ul>
+ <li><strong>Tool Script:</strong> naciśnij <code>SYS</code> → zakładka <strong>Tools</strong> → <code>PROFITX16</code> (długie <code>RTN</code> zamyka narzędzie).</li>
+ <li><strong>Fullscreen Widget (zalecane):</strong> skonfiguruj ekran główny EdgeTX jako pełnoekranowy (bez Top Bar / Sliders / Trims) i wstaw widżet <code>PROFITX16</code>. W v30.0 widżet automatycznie zabezpiecza proporcje obszaru roboczego na MkII i MkIII.</li>
+ <li><strong>Sekwencja startowa:</strong> wybór języka (przy pierwszym uruchomieniu) → opcjonalna blokada 4-cyfrowym kodem <strong>PIN</strong> → aktywna checklista <strong>SAFETY</strong> (<code>THR</code> + do 4 przełączników; <code>ENTER</code> zatwierdza gdy OK, <code>REV/CLR</code> pomija awaryjnie).</li>
+ </ul>
+ </section>
+
+ <!-- ROZDZIAŁ 3 -->
+ <section class="chapter" id="sec-3">
+ <h2><span class="sec-num">03</span> Interfejs użytkownika, 5 kontrolek LED i klawiatura</h2>
+ <figure class="svg-figure" data-fig="1" tabindex="0" role="button" aria-label="Powiększ Rys. 1. Układ interfejsu MULTIPLEX PROFI TX 16 Master Edition (v30.0), 5 kontrolek LED, pigułki HD i 2-rzędowej klawiatury">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+ <defs>
+ <marker id="arr_v30_1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E293B"/></marker>
+ <marker id="arrAmb_v30_1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/></marker>
+ </defs>
+ <rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A">1. Układ interfejsu MULTIPLEX PROFI TX 16 Master Edition (v30.0)</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#475569">RadioMaster TX16S MkII (480×272 — poprawione skalowanie czcionek) &amp; TX16S MkIII (800×480 HD) · 7 modułów PTX16_MODS</text>
+ <rect x="160" y="78" width="880" height="498" rx="14" fill="#1A1C20" stroke="#334155" stroke-width="2"/>
+ <rect x="160" y="78" width="880" height="34" rx="14" fill="#0E0F12"/>
+ <rect x="160" y="96" width="880" height="16" fill="#0E0F12"/>
+ <text x="184" y="100" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#A5AAB2">MULTIPLEX</text>
+ <text x="600" y="100" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#FFCD00">PROFI TX 16 MASTER EDITION v30.0 [PL]</text>
+ <text x="984" y="100" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" text-anchor="end" fill="#46D75F">ETX / SD</text>
+ <circle cx="1012" cy="95" r="8" fill="#FFCD00" stroke="#A5AAB2" stroke-width="1.5"/>
+ <rect x="180" y="122" width="840" height="300" rx="6" fill="#30343A"/>
+ <rect x="186" y="128" width="828" height="288" rx="3" fill="#C6D4C0"/>
+ <text x="200" y="149" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#161C18">&lt; S1:LIM 70%</text>
+ <text x="600" y="150" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="18" font-weight="700" text-anchor="middle" fill="#161C18">14:25:08</text>
+ <text x="1000" y="149" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">S2:FOK +4% &gt;</text>
+ <rect x="218" y="176" width="182" height="24" fill="#161C18"/>
+ <text x="226" y="193" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#C6D4C0">AKU-TX</text>
+ <text x="392" y="193" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" font-weight="700" text-anchor="end" fill="#C6D4C0">PIN</text>
+ <text x="226" y="224" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#161C18">88%</text>
+ <rect x="290" y="212" width="52" height="14" fill="none" stroke="#161C18" stroke-width="2"/>
+ <rect x="293" y="215" width="40" height="8" fill="#161C18"/>
+ <rect x="342" y="216" width="4" height="6" fill="#161C18"/>
+ <text x="226" y="256" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="22" font-weight="700" fill="#161C18">8.1V</text>
+ <text x="226" y="284" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#161C18">Rad 14h20</text>
+ <rect x="414" y="172" width="372" height="26" fill="#161C18"/>
+ <text x="424" y="190" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#C6D4C0">HOLOWNIK JANTAR</text>
+ <text x="776" y="190" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" text-anchor="end" fill="#C6D4C0">L/S</text>
+ <text x="424" y="218" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#161C18">FM1^1 MANEWR</text>
+ <text x="424" y="242" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" fill="#161C18">Mod: 4h30 · Moto: 3h10</text>
+ <text x="424" y="266" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#161C18">CRSF / Wlasn · CRU 35%</text>
+ <text x="424" y="288" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#161C18">EdgeTX AKTYWNY · 7/7 MODS</text>
+ <rect x="800" y="176" width="182" height="24" fill="#161C18"/>
+ <text x="808" y="193" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#C6D4C0">CZUJNIKI</text>
+ <text x="808" y="220" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" fill="#161C18">Rx:</text>
+ <text x="974" y="220" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">5.2V</text>
+ <text x="808" y="242" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" fill="#161C18">Lnk:</text>
+ <text x="974" y="242" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">99%</text>
+ <text x="808" y="264" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" fill="#161C18">LiFe:</text>
+ <text x="974" y="264" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">3.28V/c</text>
+ <text x="808" y="286" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" fill="#161C18">ETA:</text>
+ <text x="974" y="286" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="14" font-weight="700" text-anchor="end" fill="#161C18">~24m</text>
+ <line x1="218" y1="308" x2="982" y2="308" stroke="#161C18" stroke-width="1" stroke-dasharray="3,3"/>
+ <rect x="218" y="318" width="184" height="32" fill="none" stroke="#161C18" stroke-width="1.5"/>
+ <text x="310" y="339" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">T1 0:06:12</text>
+ <rect x="412" y="318" width="184" height="32" fill="#161C18"/>
+ <text x="504" y="339" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12.5" font-weight="700" text-anchor="middle" fill="#C6D4C0">RC / mAh / ETA</text>
+ <rect x="606" y="318" width="184" height="32" fill="#161C18"/>
+ <text x="698" y="339" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#C6D4C0">GAZ:ODC!</text>
+ <rect x="800" y="318" width="182" height="32" fill="none" stroke="#161C18" stroke-width="1.5"/>
+ <text x="891" y="339" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">GPS: 14.2kt</text>
+ <rect x="196" y="176" width="12" height="196" fill="none" stroke="#161C18" stroke-width="1.5"/>
+ <rect x="198" y="268" width="8" height="10" fill="#161C18"/>
+ <rect x="992" y="176" width="12" height="196" fill="none" stroke="#161C18" stroke-width="1.5"/>
+ <rect x="994" y="274" width="8" height="10" fill="#161C18"/>
+ <rect x="234" y="392" width="240" height="12" fill="none" stroke="#161C18" stroke-width="1.5"/>
+ <rect x="350" y="394" width="10" height="8" fill="#161C18"/>
+ <rect x="726" y="392" width="240" height="12" fill="none" stroke="#161C18" stroke-width="1.5"/>
+ <rect x="842" y="394" width="10" height="8" fill="#161C18"/>
+ <rect x="350" y="430" width="86" height="24" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/>
+ <text x="393" y="447" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#94A3B8">AKU</text>
+ <rect x="448" y="430" width="86" height="24" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/>
+ <text x="491" y="447" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#94A3B8">TEMP</text>
+ <rect x="546" y="430" width="86" height="24" rx="3" fill="#EB1E1E" stroke="#FFFFFF" stroke-width="1.5"/>
+ <text x="589" y="447" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">PALIW/mAh</text>
+ <rect x="644" y="430" width="86" height="24" rx="3" fill="#961414" stroke="#EB1E1E" stroke-width="1.5"/>
+ <text x="687" y="447" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">LINK</text>
+ <rect x="742" y="430" width="86" height="24" rx="3" fill="#23272D" stroke="#475569" stroke-width="1.5"/>
+ <text x="785" y="447" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#94A3B8">ALARM</text>
+ <rect x="180" y="466" width="134" height="40" rx="5" fill="#FFCD00"/>
+ <text x="247" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0F172A">USTAW.</text>
+ <rect x="321" y="466" width="134" height="40" rx="5" fill="#22252A" stroke="#475569"/>
+ <text x="388" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">DRAZKI</text>
+ <rect x="462" y="466" width="134" height="40" rx="5" fill="#22252A" stroke="#475569"/>
+ <text x="529" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">MIKSER</text>
+ <rect x="603" y="466" width="134" height="40" rx="5" fill="#22252A" stroke="#475569"/>
+ <text x="670" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">SERWO</text>
+ <rect x="744" y="466" width="134" height="40" rx="5" fill="#22252A" stroke="#475569"/>
+ <text x="811" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">STOPER</text>
+ <rect x="885" y="466" width="135" height="40" rx="5" fill="#22252A" stroke="#475569"/>
+ <text x="952" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">PAMIEC</text>
+ <rect x="180" y="514" width="146" height="44" rx="5" fill="#22252A" stroke="#64748B"/>
+ <text x="253" y="541" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">PRZYP. (AUF)</text>
+ <rect x="334" y="514" width="146" height="44" rx="5" fill="#22252A" stroke="#64748B"/>
+ <text x="407" y="541" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#EBF0F5">REV / CLR</text>
+ <rect x="488" y="514" width="224" height="44" rx="5" fill="#334155" stroke="#FFCD00" stroke-width="2"/>
+ <text x="600" y="541" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#FFCD00">ENTER / ROLKA</text>
+ <rect x="720" y="514" width="146" height="44" rx="5" fill="#22252A" stroke="#64748B"/>
+ <text x="793" y="542" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#EBF0F5">−</text>
+ <rect x="874" y="514" width="146" height="44" rx="5" fill="#22252A" stroke="#64748B"/>
+ <text x="947" y="542" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#EBF0F5">+</text>
+ <line x1="152" y1="95" x2="108" y2="95" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="102" y="92" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1E293B">Pasek statusu</text>
+ <text x="102" y="107" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#475569">Język, [ETX]/[SD], LED</text>
+ <line x1="176" y1="240" x2="108" y2="240" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="102" y="236" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1E293B">Wyświetlacz LCD</text>
+ <text x="102" y="251" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#475569">14 ekranów INFO (v30)</text>
+ <line x1="212" y1="334" x2="108" y2="334" stroke="#D97706" stroke-width="1.5" marker-start="url(#arrAmb_v30_1)"/>
+ <text x="102" y="330" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#92400E">Pigułki HD (v30)</text>
+ <text x="102" y="345" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#475569">T1 · Race/mAh/ETA · GAZ</text>
+ <line x1="176" y1="486" x2="108" y2="486" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="102" y="482" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1E293B">Rząd 1: 6 menu</text>
+ <text x="102" y="497" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#475569">Bezpośredni dostęp</text>
+ <line x1="176" y1="536" x2="108" y2="536" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="102" y="532" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" text-anchor="end" fill="#1E293B">Rząd 2: Funkcje</text>
+ <text x="102" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" text-anchor="end" fill="#475569">Skróty, kasowanie, zatw.</text>
+ <line x1="1044" y1="95" x2="1082" y2="95" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="1088" y="92" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1E293B">LED RF / Alarm</text>
+ <text x="1088" y="107" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#475569">Żółta OK / Czerw. alarm</text>
+ <line x1="836" y1="442" x2="1082" y2="442" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="1088" y="438" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1E293B">5 kontrolek LED</text>
+ <text x="1088" y="453" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#475569">PALIW = Fuel + mAh + V/celę</text>
+ <line x1="1026" y1="536" x2="1082" y2="536" stroke="#1E293B" stroke-width="1.5" marker-start="url(#arr_v30_1)"/>
+ <text x="1088" y="532" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1E293B">Rolka / − / +</text>
+ <text x="1088" y="547" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" fill="#475569">Przewijanie i edycja</text>
+ <rect x="40" y="596" width="1120" height="58" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+ <text x="60" y="619" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Mapowanie przycisków fizycznych TX16S (oprócz ekranu dotykowego):</text>
+ <text x="60" y="641" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="11.5" fill="#334155">Rolka = - / + | Krótki ENTER = zatwierdź / edytuj | RTN = wyjście | PAGE&lt;/&gt; = INFO / PRZYP. | MDL = REV/CLR | TELE = INFO 1</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 1. Układ interfejsu MULTIPLEX PROFI TX 16 Master Edition (v30.0), 5 kontrolek LED, pigułki HD i 2-rzędowej klawiatury</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+
+ <h3>3.1. Pasek statusu, pigułki HD i 5 aktywnych kontrolek LED</h3>
+ <p>Górny pasek pokazuje aktywny język (<code>[PL]</code>), zielony wskaźnik zapisu <code>ETX</code> lub <code>SD</code> oraz główną diodę RF/Alarm. Na ekranie <code>INFO 1</code> w trybie HD dolna pigułka #2 dynamicznie wyświetla aktywny <strong>Stoper zawodniczy (<code>RC / P</code>)</strong>, a gdy nie biegnie — pozostałą pojemność pakietu <code>mAh %</code> / szacowany czas <code>ETA</code> (lub <code>T2</code>).</p>
+ <div class="led-grid">
+ <div class="led-card"><span class="led-pill">AKU</span><p>Niskie napięcie akumulatora TX (<code>tx-voltage</code>) lub odbiornika (<code>RxBt</code>).</p></div>
+ <div class="led-card"><span class="led-pill">TEMP</span><p>Przekroczenie progu temperatury <code>Tmp1</code> / <code>Tmp2</code>.</p></div>
+ <div class="led-card"><span class="led-pill">PALIW / mAh</span><p>Niski <code>Fuel/Bat%</code>, przekroczenie zużycia <strong>mAh</strong> lub alarm <strong>V/celę po filtrze przysiadu Sag</strong> (v30.0).</p></div>
+ <div class="led-card"><span class="led-pill">LINK</span><p>Spadek jakości łącza telemetrii <code>RQly</code> / <code>RSSI</code>.</p></div>
+ <div class="led-card"><span class="led-pill">ALARM</span><p>Przekroczenie maksymalnego prądu <code>Curr</code> (A).</p></div>
+ </div>
+
+ <h3>3.2. Mapa klawiatury dotykowej i przycisków fizycznych TX16S</h3>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Klawisz ekranowy</th><th>Przycisk fizyczny TX16S</th><th>Działanie</th></tr></thead>
+ <tbody>
+ <tr><td><strong>USTAW. / DRAZKI / MIKSER / SERWO / STOPER / PAMIEC</strong></td><td>Dotyk (Rząd 1)</td><td>Bezpośrednie otwarcie menu głównego; ponowne dotknięcie aktywnego menu wraca poziom wyżej lub na <code>INFO</code>.</td></tr>
+ <tr><td><strong>PRZYP. (AUFSCH)</strong></td><td><code>PAGE&gt;</code> (krótkie)</td><td>Skrót kontekstowy: odblokowanie <code>DIGI S1/S2</code>, <code>%/GV</code>, inwersja <code>!</code>, klamra <code>Abgleichhilfe</code>, <code>GAZ &lt;-&gt; PITCH</code>, zapis stanu do sceny (<code>INFO 11</code>), zmiana <code>kt &lt;-&gt; km/h</code> (<code>INFO 12</code>), skok do Metryczki (<code>INFO 13</code>), luz szkwałowy (<code>INFO 14</code>).</td></tr>
+ <tr><td><strong>REV / CLR</strong></td><td><code>MDL</code> (krótkie)</td><td>Reset wartości, rewers serwa, <code>% &lt;-&gt; µs</code> (<code>INFO 7–8</code>), <code>ALL OFF / STOP</code> (<code>INFO 10–11</code>), zerowanie <code>Vmax</code> (<code>INFO 12</code>), reset checklisty (<code>INFO 13</code>), zerowanie foka <code>GV6</code> (<code>INFO 14</code>), wyłączenie tempomatu, skrót do Audytora, potwierdzenie usuwania/importu.</td></tr>
+ <tr><td><strong>ENTER</strong></td><td>Wciśnięcie rolki</td><td>Wejście do podmenu, włączenie/wyjście z edycji, przełączenie kafelka/sceny/checklisty/kursu, Start/Pauza Stopera zawodniczego, kasowanie alarmów na <code>INFO 1</code>.</td></tr>
+ <tr><td><strong>− / +</strong></td><td>Rolka (lewo / prawo)</td><td>Przewijanie 14 ekranów <code>INFO</code>, nawigacja po wierszach i zmiana wartości.</td></tr>
+ <tr><td><strong>Powrót / Wyjście</strong></td><td><code>RTN</code> / <code>&lt;- Powrot</code></td><td>Wyjście z edycji lub powrót do poprzedniego ekranu; długie <code>RTN</code> zamyka Tool Script.</td></tr>
+ <tr><td><strong>Szybki skok na pulpit</strong></td><td><code>TELE</code></td><td>Natychmiastowy powrót na ekran <code>INFO 1</code>.</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <!-- ROZDZIAŁ 4 -->
+ <section class="chapter" id="sec-4">
+ <h2><span class="sec-num">04</span> Przegląd 14 ekranów informacyjnych INFO (1..14)</h2>
+ <figure class="svg-figure" data-fig="2" tabindex="0" role="button" aria-label="Powiększ Rys. 2. Mapa 14 ekranów informacyjnych INFO (v30.0 — w tym nowe INFO 11 Sceny/COLREG, INFO 12 GPS, INFO 13 Checklista/Metryczka, INFO 14 Kursy żagla 4P)">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660">
+<rect x="0" y="0" width="1200" height="660" fill="#FFFFFF"/>
+<text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A">2. Mapa 14 ekranów informacyjnych INFO (v30.0 — karuzela − / +)</text>
+<text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Przełączanie rolką, klawiszami − / + lub dotykiem lewej/prawej krawędzi · INFO 14 pojawia się automatycznie przy aktywnej Windzie Żaglowej</text>
+<rect x="30" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="30" y="82" width="220" height="30" rx="8" fill="#1E3A8A"/>
+ <rect x="30" y="100" width="220" height="12" fill="#1E3A8A"/>
+ <text x="40" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 1</text>
+ 
+<text x="140.0" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SYSTEM (Pulpit)</text>
+ <line x1="42" y1="142" x2="238" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="40" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">AKU-TX, Model, Faza FM, 4 trymery</text>
+ <text x="40" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Pigułki: T1, Race/mAh/ETA, GAZ, VR</text>
+<rect x="260" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="260" y="82" width="220" height="30" rx="8" fill="#1E3A8A"/>
+ <rect x="260" y="100" width="220" height="12" fill="#1E3A8A"/>
+ <text x="270" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 2</text>
+ 
+<text x="370.0" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">STOPERY (T1..T3)</text>
+ <line x1="272" y1="142" x2="468" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="270" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">3 timery EdgeTX na żywo, tryb,</text>
+ <text x="270" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">nalot modelu, czas radia, budzik</text>
+<rect x="490" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="490" y="82" width="220" height="30" rx="8" fill="#0F766E"/>
+ <rect x="490" y="100" width="220" height="12" fill="#0F766E"/>
+ <text x="500" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 3</text>
+ 
+<text x="600.0" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">CZUJNIKI (Str. 1)</text>
+ <line x1="502" y1="142" x2="698" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="500" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">RxBt, Link (RQly/RSSI), VFAS,</text>
+ <text x="500" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Curr, Fuel, Capa (3 lub 6 na HD)</text>
+<rect x="720" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="720" y="82" width="220" height="30" rx="8" fill="#0F766E"/>
+ <rect x="720" y="100" width="220" height="12" fill="#0F766E"/>
+ <text x="730" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 4</text>
+ 
+<text x="830.0" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">CZUJNIKI (Str. 2)</text>
+ <line x1="732" y1="142" x2="928" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="730" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Tmp1, Tmp2, RPM, Alt, VSpd, GSpd</text>
+ <text x="730" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(przytrzymaj ENTER = MIN / MAX)</text>
+<rect x="950" y="82" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="950" y="82" width="220" height="30" rx="8" fill="#0F766E"/>
+ <rect x="950" y="100" width="220" height="12" fill="#0F766E"/>
+ <text x="960" y="102" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 5</text>
+ 
+<text x="1060.0" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">CZUJNIKI (Str. 3)</text>
+ <line x1="962" y1="142" x2="1158" y2="142" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="960" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Czujniki #6–#8 w układzie 3/str.</text>
+ <text x="960" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(pomijany w trybie HD 6 czujn./str.)</text>
+<rect x="30" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+ <rect x="30" y="218" width="220" height="30" rx="8" fill="#334155"/>
+ <rect x="30" y="236" width="220" height="12" fill="#334155"/>
+ <text x="40" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 6</text>
+ 
+<text x="140.0" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">TECHNIK-DISPLAY</text>
+ <line x1="42" y1="278" x2="238" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="40" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">TX V, ETX/UI v30.0, HW, RF/FS,</text>
+ <text x="40" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Mix/LS/SF oraz Moduły SD: 7/7</text>
+<rect x="260" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="2"/>
+ <rect x="260" y="218" width="220" height="30" rx="8" fill="#9A3412"/>
+ <rect x="260" y="236" width="220" height="12" fill="#9A3412"/>
+ <text x="270" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 7</text>
+ 
+<text x="370.0" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">MONITOR SERW (%)</text>
+ <line x1="272" y1="278" x2="468" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="270" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">CH1..CH16: wartości % lub PWM µs</text>
+ <text x="270" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(REV/CLR lub nagłówek: % &lt;-&gt; µs)</text>
+<rect x="490" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="2"/>
+ <rect x="490" y="218" width="220" height="30" rx="8" fill="#9A3412"/>
+ <rect x="490" y="236" width="220" height="12" fill="#9A3412"/>
+ <text x="500" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 8</text>
+ 
+<text x="600.0" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">MONITOR (Słupki)</text>
+ <line x1="502" y1="278" x2="698" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="500" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">16 pionowych słupków CH1..CH16</text>
+ <text x="500" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">(988..1500..2012 µs / ±100%)</text>
+<rect x="720" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#6B21A8" stroke-width="2"/>
+ <rect x="720" y="218" width="220" height="30" rx="8" fill="#6B21A8"/>
+ <rect x="720" y="236" width="220" height="12" fill="#6B21A8"/>
+ <text x="730" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 9</text>
+ 
+<text x="830.0" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">WYKRES 60 s</text>
+ <line x1="732" y1="278" x2="928" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="730" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Przebieg 60 s (8 czujników),</text>
+ <text x="730" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Min/Śr/Max (PRZYP.=czujn., REV=0)</text>
+<rect x="950" y="218" width="220" height="118" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+ <rect x="950" y="218" width="220" height="30" rx="8" fill="#B45309"/>
+ <rect x="950" y="236" width="220" height="12" fill="#B45309"/>
+ <text x="960" y="238" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 10</text>
+ 
+<text x="1060.0" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">MULTISWITCH v3</text>
+ <line x1="962" y1="278" x2="1158" y2="278" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="960" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Siatka 4×2 [1-8]/[9-16], HW*,</text>
+ <text x="960" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Grupy G1..G4, Slow, REV=ALL OFF</text>
+<rect x="30" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+ <rect x="30" y="354" width="276" height="30" rx="8" fill="#B45309"/>
+ <rect x="30" y="372" width="276" height="12" fill="#B45309"/>
+ <text x="40" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 11</text>
+ <rect x="242" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="270" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="168.0" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">SCENY &amp; COLREG</text>
+ <line x1="42" y1="414" x2="294" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="40" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">6 scen S1..S6 (kaskada 0–2.0 s) +</text>
+ <text x="40" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">5 syg.: 1K(P) 2K(L) 3K(W) 1D(!) SOS</text>
+<rect x="318" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#0369A1" stroke-width="2"/>
+ <rect x="318" y="354" width="276" height="30" rx="8" fill="#0369A1"/>
+ <rect x="318" y="372" width="276" height="12" fill="#0369A1"/>
+ <text x="328" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 12</text>
+ <rect x="530" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="558" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="456.0" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">PRĘDKOŚĆ GPS</text>
+ <line x1="330" y1="414" x2="582" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="328" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Skala 1:10..1:350, Froude/Liniowy,</text>
+ <text x="328" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Vmax, cel, alarm fali (PRZYP.=kt/kmh)</text>
+<rect x="606" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#15803D" stroke-width="2"/>
+ <rect x="606" y="354" width="276" height="30" rx="8" fill="#15803D"/>
+ <rect x="606" y="372" width="276" height="12" fill="#15803D"/>
+ <text x="616" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 13</text>
+ <rect x="818" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="846" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="744.0" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">START / METRYCZKA</text>
+ <line x1="618" y1="414" x2="870" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="616" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">Checklista 6 pkt (dotyk), pakiet,</text>
+ <text x="616" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">balast, śruba, motogodziny i serwis</text>
+<rect x="894" y="354" width="276" height="126" rx="8" fill="#F8FAFC" stroke="#4338CA" stroke-width="2"/>
+ <rect x="894" y="354" width="276" height="30" rx="8" fill="#4338CA"/>
+ <rect x="894" y="372" width="276" height="12" fill="#4338CA"/>
+ <text x="904" y="374" font-family="Consolas, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">INFO 14</text>
+ <rect x="1106" y="360" width="56" height="18" rx="4" fill="#FFCD00"/><text x="1134" y="373" font-family="Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" fill="#0F172A">v30.0</text>
+ <text x="1032.0" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#0F172A">KURSY ŻAGLA 4P</text>
+ <line x1="906" y1="414" x2="1158" y2="414" stroke="#CBD5E1" stroke-width="1"/>
+ <text x="904" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">BEJD / POLW / BAKS / FORD (GV7),</text>
+ <text x="904" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">mikro-trym foka GV6, szkwał (aktywny)</text>
+<rect x="30" y="502" width="1140" height="136" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+ <text x="50" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Klawisze kontekstowe na nowych ekranach INFO 11–14 (v30.0):</text>
+ <text x="50" y="550" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 11 (Sceny &amp; COLREG): dotyk/ENTER uruchamia scenę S1..S6 lub sygnał COLREG/Morse; PRZYP. zapisuje bieżący stan MSW do sceny; REV = STOP/ALL OFF.</text>
+ <text x="50" y="572" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 12 (Prędkość makietowa GPS): PRZYP. przełącza jednostkę wyświetlania kt &lt;-&gt; km/h; REV/CLR zeruje rekord Vmax (makietowy i rzeczywisty).</text>
+ <text x="50" y="594" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 13 (Checklista &amp; Metryczka): dotyk/ENTER odhacza punkty 1..6; PRZYP. otwiera edycję Metryczki; REV/CLR zeruje odhaczenia przed kolejnym wypłynięciem.</text>
+ <text x="50" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• INFO 14 (Kursy żagla 4P): dotyk/ENTER wybiera kurs BEJD/POLW/BAKS/FORD (GV7) i reguluje fok ± (GV6); PRZYP. włącza luz szkwałowy; REV = zeruj fok.</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 2. Mapa 14 ekranów informacyjnych INFO (v30.0 — w tym nowe INFO 11 Sceny/COLREG, INFO 12 GPS, INFO 13 Checklista/Metryczka, INFO 14 Kursy żagla 4P)</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Ekran</th><th>Nazwa</th><th>Zawartość i akcje kontekstowe</th></tr></thead>
+ <tbody>
+ <tr><td><code>INFO 1</code></td><td><strong>System (Pulpit)</strong></td><td>Zegar, <code>AKU-TX</code>, model EdgeTX, faza <code>FM</code>, nalot, RF/Failsafe, 4 czujniki, 4 trymery, pigułki HD (<code>T1</code>, <code>RC / mAh / ETA</code>, <code>GAZ</code>, <code>VR</code>). <code>PRZYP.</code> odblokowuje pokrętła <code>DIGI S1/S2</code>; <code>ENTER</code> kasuje zatrzaśnięte alarmy.</td></tr>
+ <tr><td><code>INFO 2</code></td><td><strong>Stopery T1..T3</strong></td><td>Wszystkie 3 timery EdgeTX na żywo, napięcie TX, główne czujniki oraz dolna belka nalotu, czasu radia i budzika.</td></tr>
+ <tr><td><code>INFO 3–5</code></td><td><strong>Czujniki (str. 1–3)</strong></td><td>12 czujników telemetrii (6 lub 4/str. na HD, 3/str. na MkII). Przytrzymanie <code>ENTER</code> wyświetla wartości <code>MIN / MAX</code>.</td></tr>
+ <tr><td><code>INFO 6</code></td><td><strong>Technik-Display</strong></td><td>Napięcie/progi TX, nalot, czas radia, status SD, typ sprzętu, wersja <code>3.30 ME v30.0</code>, Mix/LS/SF, RF/FS oraz <strong><code>Moduly SD: 7/7</code></strong>.</td></tr>
+ <tr><td><code>INFO 7–8</code></td><td><strong>Monitor Serw</strong></td><td>Liczbowy (<code>INFO 7</code>) i słupkowy (<code>INFO 8</code>) dla <code>CH1..CH16</code> w <code>%</code> lub <strong><code>PWM µs</code></strong> (<code>988..1500..2012 µs</code>). <code>REV/CLR</code> przełącza <code>% &lt;-&gt; µs</code>.</td></tr>
+ <tr><td><code>INFO 9</code></td><td><strong>Wykres telemetrii 60 s</strong></td><td>Przebieg ostatnich 60 s dla 8 kanałów z autoskalowaniem i statystykami <code>Min / Śr / Maks</code>. <code>PRZYP.</code> zmienia czujnik, <code>REV/CLR</code> zeruje.</td></tr>
+ <tr><td><code>INFO 10</code></td><td><strong>MultiSwitch v3 PRO</strong></td><td>Siatka <code>4×2</code> w 2 bankach (<code>[1-8]</code> / <code>[9-16]</code>) ze znacznikami HW (<code>*</code>), grup <code>G1..G4</code> i <code>Slow</code>. Dotyk/<code>ENTER</code> przełącza, <code>REV/CLR</code> = <code>ALL OFF</code>.</td></tr>
+ <tr><td><code>INFO 11</code></td><td><strong>Sceny MSW &amp; COLREG</strong> <span class="tag-new">v30.0</span></td><td>6 kafelków scen <code>S1..S6</code> (kaskada <code>0..2.0 s</code>) + dolny pasek 5 sygnałów <code>1K(P) / 2K(L) / 3K(W) / 1D(!) / SOS</code>. <code>PRZYP.</code> zapisuje stan MSW do wybranej sceny, <code>REV/CLR</code> przerywa sygnał / gasi wszystko.</td></tr>
+ <tr><td><code>INFO 12</code></td><td><strong>Prędkość makietowa GPS</strong> <span class="tag-new">v30.0</span></td><td>Duży odczyt prędkości w skali (Froude lub Liniowy), prędkość rzeczywista <code>GSpd</code>, rekord <code>Vmax</code>, pasek celu makietowego z alarmem nadmiernej fali. <code>PRZYP.</code>: <code>kt &lt;-&gt; km/h</code>, <code>REV/CLR</code>: reset <code>Vmax</code>.</td></tr>
+ <tr><td><code>INFO 13</code></td><td><strong>Checklista &amp; Metryczka</strong> <span class="tag-new">v30.0</span></td><td>6 dotykowych punktów kontrolnych przed startem + skrócona metryczka (pakiet, balast, śruba) + licznik motogodzin i status serwisu. <code>PRZYP.</code> otwiera edycję Metryczki, <code>REV/CLR</code> czyści odhaczenia.</td></tr>
+ <tr><td><code>INFO 14</code></td><td><strong>Kursy żagla 4P</strong> <span class="tag-new">v30.0</span></td><td>Ekran pojawia się automatycznie, gdy w modelu aktywny jest szablon <code>#10 WINDA ŻAGLOWA</code>. 4 kafelki kursów <code>BEJD / POLW / BAKS / FORD</code> (<code>GV7</code>), przyciski <code>FOK − / +</code> (<code>GV6</code>) i przycisk <code>SZKWAŁ</code> (<code>PRZYP.</code>). <code>REV/CLR</code> zeruje trym foka.</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <!-- ROZDZIAŁ 5 -->
+ <section class="chapter" id="sec-5">
+ <h2><span class="sec-num">05</span> Struktura 6 głównych menu</h2>
+ <figure class="svg-figure" data-fig="3" tabindex="0" role="button" aria-label="Powiększ Rys. 3. Pełna mapa 6 głównych menu systemu PROFI TX 16 (v30.0)">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740">
+<rect x="0" y="0" width="1200" height="740" fill="#FFFFFF"/>
+<text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#0F172A">3. Pełna mapa 6 głównych menu systemu PROFI TX 16 (v30.0)</text>
+<text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Pozycje wyróżnione kolorem bursztynowym to rozszerzenia wersji v30.0 (7 modułów PTX16_MODS)</text>
+<rect x="30" y="82" width="368" height="310" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+<rect x="30" y="82" width="368" height="32" rx="8" fill="#1E3A8A"/>
+<rect x="30" y="100" width="368" height="14" fill="#1E3A8A"/>
+<text x="44" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1. USTAW. (SETUP)</text>
+<circle cx="45" cy="128" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Dźwięki i Wibracje · RF / Telemetria</text>
+<circle cx="45" cy="147" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Fazy lotu FM0..FM8 + Alerty WAV</text>
+<circle cx="45" cy="166" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Czujniki i 5 alarmów LED + Pakiet mAh:</text>
+<text x="56" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Profile LiPo/LiFe/Pb/NiMH, Sag 0–10s, ETA</text>
+<circle cx="45" cy="204" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Wario &amp; Wysokość (Raster m)</text>
+<circle cx="45" cy="223" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Podgląd wejść + Mapa przypisań</text>
+<circle cx="45" cy="242" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Przeł. logiczne L01..L16 (Telem.)</text>
+<circle cx="45" cy="261" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Funkcje specjalne SF1..SF16</text>
+<circle cx="45" cy="280" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Zmienne globalne GV1..GV9</text>
+<circle cx="45" cy="299" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Failsafe CH1..CH16 (INT/EXT)</text>
+<circle cx="45" cy="318" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Pokrętła DIGI S1 / S2 · Uczeń/Trener</text>
+<circle cx="45" cy="337" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Nadajnik, HD, PIN, Checklista SAFETY</text>
+<circle cx="45" cy="356" r="2.5" fill="#1E3A8A"/>
+<text x="54" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Język (DE/EN/PL) i Kopia 15/15 (v30)</text>
+<rect x="416" y="82" width="368" height="310" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+<rect x="416" y="82" width="368" height="32" rx="8" fill="#0F766E"/>
+<rect x="416" y="100" width="368" height="14" fill="#0F766E"/>
+<text x="430" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2. DRAZKI (GEBER)</text>
+<circle cx="431" cy="128" r="2.5" fill="#0F766E"/>
+<text x="440" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Lotki / Wysokość / Kierunek / Gaz</text>
+<text x="442" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Multi-linia D/R i Expo L1..L6 (SW, FM, GV)</text>
+<circle cx="431" cy="166" r="2.5" fill="#0F766E"/>
+<text x="440" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Gaz: Odcięcie NOT-AUS + Rozbieg</text>
+<circle cx="431" cy="185" r="2.5" fill="#0F766E"/>
+<text x="440" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Napęd PRO: Limit FWD + Tempomat [v30]</text>
+<text x="442" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Limit GV8 (100% REV), Tempomat GV9</text>
+<circle cx="431" cy="223" r="2.5" fill="#0F766E"/>
+<text x="440" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Sekwencer (Podw. / Klapy / Silnik)</text>
+<circle cx="431" cy="242" r="2.5" fill="#0F766E"/>
+<text x="440" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">MultiPos (2..9 poz. / 6POS / 2×SW)</text>
+<circle cx="431" cy="261" r="2.5" fill="#0F766E"/>
+<text x="440" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">MultiSwitch 8–16 v3 PRO [v30]:</text>
+<text x="442" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">HW*, Grupy G1..G4, Slow 0–6s, BEZP/KOD</text>
+<text x="442" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">6 Scen S1..S6 (kaskada) + COLREG/Morse</text>
+<circle cx="431" cy="318" r="2.5" fill="#0F766E"/>
+<text x="440" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Trymery cyfrowe + Trim -&gt; Subtrim</text>
+<circle cx="431" cy="337" r="2.5" fill="#0F766E"/>
+<text x="440" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Skrót -&gt; Zmienne GV1..GV9</text>
+<rect x="802" y="82" width="368" height="310" rx="8" fill="#F8FAFC" stroke="#9A3412" stroke-width="2"/>
+<rect x="802" y="82" width="368" height="32" rx="8" fill="#9A3412"/>
+<rect x="802" y="100" width="368" height="14" fill="#9A3412"/>
+<text x="816" y="103" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3. MIKSER (MIXER)</text>
+<circle cx="817" cy="128" r="2.5" fill="#9A3412"/>
+<text x="826" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Lista linii CH1..CH16 (PRZYP.=przesuń)</text>
+<circle cx="817" cy="147" r="2.5" fill="#9A3412"/>
+<text x="826" y="151" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Edycja linii: Waga/Off (GV), Tryb, SW,</text>
+<text x="828" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">FM0..8, Krzywa, Slow/Delay, Duplikuj</text>
+<circle cx="817" cy="185" r="2.5" fill="#9A3412"/>
+<text x="826" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">+ Dodaj mikser · Edytor CV1..CV16</text>
+<circle cx="817" cy="204" r="2.5" fill="#9A3412"/>
+<text x="826" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Skrót -&gt; Zmienne GV1..GV9</text>
+<circle cx="817" cy="223" r="2.5" fill="#9A3412"/>
+<text x="826" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">+ Asystent mikserów (12 szablonów):</text>
+<text x="828" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">1–7: Butterfly..Różnicowanie lotek</text>
+<text x="828" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">8–9: KLON KANAŁU, ZERO-TURN (2×siln.)</text>
+<circle cx="817" cy="280" r="2.5" fill="#9A3412"/>
+<text x="826" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">10: WINDA ŻAGLOWA + Kursy 4P [v30]</text>
+<text x="828" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">BEJD/POLW/BAKS/FORD (GV7), Fok GV6, Slow</text>
+<text x="828" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">11–12: STER STRUM. (L09) · DŹWIG 2D</text>
+<circle cx="817" cy="337" r="2.5" fill="#9A3412"/>
+<text x="826" y="341" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Krzywe Pitch/Gaz (FM0..3, CV1..8)</text>
+<rect x="30" y="412" width="368" height="304" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+<rect x="30" y="412" width="368" height="32" rx="8" fill="#B45309"/>
+<rect x="30" y="430" width="368" height="14" fill="#B45309"/>
+<text x="44" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4. SERWO (SERVO)</text>
+<circle cx="45" cy="458" r="2.5" fill="#B45309"/>
+<text x="54" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Kalibracja CH1..CH16 (Abgleich):</text>
+<text x="56" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Nazwa, REV, Subtrim, Limit, PPM µs</text>
+<text x="56" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Krzywa wyjścia 2P/3P/5P/9P</text>
+<circle cx="45" cy="515" r="2.5" fill="#B45309"/>
+<text x="54" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Klamra Abgleichhilfe (PRZYP.)</text>
+<circle cx="45" cy="534" r="2.5" fill="#B45309"/>
+<text x="54" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Balans napędu 2×ESC (CV10/11) [v30]</text>
+<text x="56" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Osobny bias FWD (±25%) i REV (±35%),</text>
+<text x="56" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">martwa strefa L/R (0..15%), podpięcie CH</text>
+<circle cx="45" cy="591" r="2.5" fill="#B45309"/>
+<text x="54" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Kanały i Punkty (Zuordnung)</text>
+<circle cx="45" cy="610" r="2.5" fill="#B45309"/>
+<text x="54" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Auto-test serw (Testlauf 0.4–6s)</text>
+<circle cx="45" cy="629" r="2.5" fill="#B45309"/>
+<text x="54" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Monitor graficzny / liczbowy (INFO 7–8)</text>
+<circle cx="45" cy="648" r="2.5" fill="#B45309"/>
+<text x="54" y="652" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Skrót -&gt; Failsafe CH1..CH16</text>
+<rect x="416" y="412" width="368" height="304" rx="8" fill="#F8FAFC" stroke="#6B21A8" stroke-width="2"/>
+<rect x="416" y="412" width="368" height="32" rx="8" fill="#6B21A8"/>
+<rect x="416" y="430" width="368" height="14" fill="#6B21A8"/>
+<text x="430" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">5. STOPER (TIMER)</text>
+<circle cx="431" cy="458" r="2.5" fill="#6B21A8"/>
+<text x="440" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Wybór stopera T1 / T2 / T3 (EdgeTX)</text>
+<circle cx="431" cy="477" r="2.5" fill="#6B21A8"/>
+<text x="440" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Bieżący czas, wartość start., tryb, syg.</text>
+<circle cx="431" cy="496" r="2.5" fill="#6B21A8"/>
+<text x="440" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Budzik (Wecker) · Nalot · Czas radia</text>
+<circle cx="431" cy="515" r="2.5" fill="#6B21A8"/>
+<text x="440" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Stoper zawodniczy (RACE TIMER):</text>
+<text x="442" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">NS 1+7m, NSS 2+10m, Bieg, Sprint, Własny</text>
+<circle cx="431" cy="553" r="2.5" fill="#6B21A8"/>
+<text x="440" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Prędkość makietowa GPS [v30] -&gt; INFO 12</text>
+<text x="442" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Skale 1:10..1:350, Froude / Liniowy,</text>
+<text x="442" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">cel makietowy, alarm fali, rekord Vmax</text>
+<circle cx="431" cy="610" r="2.5" fill="#6B21A8"/>
+<text x="440" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Czarna skrzynka (10 sesji + tag R)</text>
+<circle cx="431" cy="629" r="2.5" fill="#6B21A8"/>
+<text x="440" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Wykres telemetrii 60 s -&gt; INFO 9</text>
+<rect x="802" y="412" width="368" height="304" rx="8" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+<rect x="802" y="412" width="368" height="32" rx="8" fill="#334155"/>
+<rect x="802" y="430" width="368" height="14" fill="#334155"/>
+<text x="816" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">6. PAMIEC (MEMORY)</text>
+<circle cx="817" cy="458" r="2.5" fill="#334155"/>
+<text x="826" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Podgląd i zmiana nazwy modelu ETX</text>
+<circle cx="817" cy="477" r="2.5" fill="#334155"/>
+<text x="826" y="481" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Wgraj szablon modelu -&gt; EdgeTX (15×)</text>
+<circle cx="817" cy="496" r="2.5" fill="#334155"/>
+<text x="826" y="500" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Nalot modelu (Betriebszeit)</text>
+<circle cx="817" cy="515" r="2.5" fill="#334155"/>
+<text x="826" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Checklista bezpieczeństwa SAFETY</text>
+<circle cx="817" cy="534" r="2.5" fill="#334155"/>
+<text x="826" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Checklista start. + Metryczka [v30]</text>
+<text x="828" y="557" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">6 pkt (4 szablony), pakiet/balast/śruba,</text>
+<text x="828" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">motogodziny + licznik serwisu -&gt; INFO 13</text>
+<circle cx="817" cy="591" r="2.5" fill="#334155"/>
+<text x="826" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Mapa przypisań (SW/POT/LS/Sceny)</text>
+<circle cx="817" cy="610" r="2.5" fill="#334155"/>
+<text x="826" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Audytor bezp. modelu (8 testów live)</text>
+<circle cx="817" cy="629" r="2.5" fill="#334155"/>
+<text x="826" y="633" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Zapis ustawień UI na kartę SD</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 3. Pełna mapa 6 głównych menu systemu PROFI TX 16 (v30.0)</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+
+ <h3 id="m-setup">5.1. Menu 1: USTAW. (SETUP)</h3>
+ <ul>
+ <li><strong>Dźwięki i Wibracje</strong> · <strong>RF / Telemetria</strong> (test zasięgu, skan czujników, skrót <code>INFO 9</code>).</li>
+ <li><strong>Fazy lotu (FM0..8):</strong> nazwy, przełączniki, <code>Fade In / Out</code>, <strong>Alerty głosowe <code>.wav</code>/Ton</strong> (<code>PTX16_FMV.cfg</code>).</li>
+ <li><strong>Czujniki i Alarmy:</strong> progi 5 diod LED + rozbudowany moduł <strong><code>Pakiet mAh / Profile / Sag / ETA</code></strong> <span class="tag-new">v30.0</span> (rozdział 9.2) + test 5 LED + kasowanie alarmów.</li>
+ <li><strong>Wario i Wysokość</strong> (<code>PTX16_VAR.cfg</code>) · <strong>Podgląd wejść + Mapa przypisań</strong> (uwzględnia także przełączniki HW scen S1..S6 i Tempomatu).</li>
+ <li><strong>Przełączniki logiczne <code>L01..L16</code></strong> · <strong>Funkcje specjalne <code>SF1..SF16</code></strong> · <strong>Zmienne globalne <code>GV1..GV9</code></strong>.</li>
+ <li><strong>Failsafe <code>CH1..CH16</code></strong> (<code>INT/EXT</code>, przejęcie wyjść, bezpieczny gaz) · <strong>Pokrętła <code>DIGI S1 / S2</code></strong> · <strong>Uczeń / Trener (L/S + Override)</strong>.</li>
+ <li><strong>Nadajnik i PIN</strong> (kontrast, styl trymerów, tryb HD MkIII, PIN, Checklista SAFETY) · <strong>Język (DE/EN/PL) i Pełna Kopia 15/15</strong> <span class="tag-new">v30.0</span>.</li>
+ </ul>
+
+ <h3 id="m-geber">5.2. Menu 2: DRAZKI (GEBER)</h3>
+ <ul>
+ <li><strong>Osie główne (<code>Lotki, Wysokosc, Kierunek, Gaz</code>):</strong> multi-linia D/R i Expo <code>L1..L6</code> (rozdział 7.1).</li>
+ <li><strong>Gaz: Odcięcie <code>NOT-AUS</code> i Rozbieg:</strong> tryb <code>LOT (-100%)</code> lub <code>SRODEK (0%)</code>, <code>Slow-Up</code> i krzywa gazu 9P (<code>CV15</code>).</li>
+ <li><strong>Napęd PRO (Ogranicznik FWD + Tempomat):</strong> <span class="tag-new">v30.0</span> konfigurator limitu naprzód na <code>GV8</code> (z pełnym 100% REV) oraz tempomatu na <code>GV9</code> (rozdział 8.1).</li>
+ <li><strong>Sekwencer (Podwozie / Klapy / Silnik)</strong> oraz <strong>MultiPos (2..9 pozycji / 6POS / 2×SW)</strong>.</li>
+ <li><strong>MultiSwitch (8–16) v3 PRO:</strong> <span class="tag-new">v30.0</span> konfigurator kafelków, HW, grup <code>G1..G4</code>, <code>Slow</code>, <strong>6 Scen S1..S6</strong> oraz <strong>COLREG/Morse</strong> (rozdział 6).</li>
+ <li><strong>Trymery cyfrowe + Trim → Subtrim</strong> · Skrót do <code>GV1..GV9</code>.</li>
+ </ul>
+
+ <h3 id="m-mixer">5.3. Menu 3: MIKSER (MIXER)</h3>
+ <ul>
+ <li><strong>Lista linii <code>CH1..CH16</code></strong> z przesuwaniem rolką (<code>PRZYP.</code>), pełną edycją linii (wagi GV, tryby, SW, <code>FM0..8</code>, krzywe, <code>Slow/Delay</code>, duplikowanie) oraz kreatorem <code>+ Dodaj mikser</code>.</li>
+ <li><strong>Graficzny Edytor Krzywych <code>CV1..CV16</code></strong> (<code>2P/3P/5P/9P</code>, <code>Smooth</code>, 5 szablonów).</li>
+ <li><strong>Asystent mikserów (12 szablonów):</strong> w tym rozbudowany szablon <strong><code>#10 WINDA ŻAGLOWA + Kursy 4P</code></strong> <span class="tag-new">v30.0</span> (rozdział 7.3–7.4).</li>
+ <li><strong>Krzywe sprzężone <code>Pitch / Gaz</code> (FM0..FM3):</strong> podwójny wykres <code>CV1..4</code> + <code>CV5..8</code> (rozdział 7.2).</li>
+ </ul>
+
+ <h3 id="m-servo">5.4. Menu 4: SERWO (SERVO)</h3>
+ <ul>
+ <li><strong>Kalibracja (<code>Abgleich</code>) <code>CH1..CH16</code></strong> z klamrą <strong><code>Abgleichhilfe</code> (<code>PRZYP.</code>)</strong>, <strong>Kanały i Punkty</strong>, <strong>Auto-test (<code>Testlauf</code>)</strong>.</li>
+ <li><strong>Balans napędu 2×ESC (<code>CV10 / CV11</code>):</strong> <span class="tag-new">v30.0</span> osobny balans FWD/REV i martwa strefa obu silników (rozdział 8.2).</li>
+ <li>Skróty do Monitora serw (<code>INFO 7/8</code>) oraz <code>Failsafe</code>.</li>
+ </ul>
+
+ <h3 id="m-timer">5.5. Menu 5: STOPER (TIMER)</h3>
+ <ul>
+ <li>3 natywne timery EdgeTX (<code>T1..T3</code>), <strong>Budzik (<code>Wecker</code>)</strong>, <strong>Nalot modelu</strong> i <strong>Łączny czas radia</strong>.</li>
+ <li><strong>Stoper zawodniczy (<code>RACE TIMER</code>):</strong> presety NS/NSS/Bieg/Sprint z automatycznym zapisem do Czarnej skrzynki.</li>
+ <li><strong>Prędkość makietowa GPS:</strong> <span class="tag-new">v30.0</span> konfigurator skali, prawa Froude/Liniowy, jednostek i celu (rozdział 9.4) + skrót do <code>INFO 12</code>.</li>
+ <li><strong>Czarna skrzynka (10 sesji SD, tagi <code>A / M / R</code>)</strong> oraz skrót do Wykresu 60 s (<code>INFO 9</code>).</li>
+ </ul>
+
+ <h3 id="m-mem">5.6. Menu 6: PAMIEC (MEMORY)</h3>
+ <ul>
+ <li>Zmiana nazwy modelu w EdgeTX, <strong>15 gotowych szablonów modeli</strong>, <strong>Nalot modelu</strong>, <strong>Checklista SAFETY</strong>.</li>
+ <li><strong>Checklista startowa + Metryczka + Motogodziny:</strong> <span class="tag-new">v30.0</span> 4 szablony 6-punktowe, notatki pakiet/balast/śruba, licznik motogodzin i interwał serwisu (rozdział 9.5) + skrót <code>INFO 13</code>.</li>
+ <li><strong>Mapa przypisań</strong> oraz <strong>Audytor bezpieczeństwa modelu (8 testów live)</strong>.</li>
+ </ul>
+ </section>
+
+ <!-- ROZDZIAŁ 6 -->
+ <section class="chapter" id="sec-6">
+ <h2><span class="sec-num">06</span> MultiSwitch 8–16 v3 PRO: Sceny S1..S6 i COLREG / Morse <span class="tag-new">v30.0</span></h2>
+ <figure class="svg-figure" data-fig="4" tabindex="0" role="button" aria-label="Powiększ Rys. 4. MultiSwitch 8–16 v3 PRO: ekran INFO 11 (6 scen S1..S6 z kaskadą + generator COLREG/Morse) oraz kanał kodowany MSW_C">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610">
+ <defs>
+ <marker id="arr_v30_4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E293B"/></marker>
+ </defs>
+ <rect x="0" y="0" width="1200" height="610" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">4. MultiSwitch 8–16 v3 PRO: Panel INFO 10 + Sceny S1..S6 (Kaskada) + COLREG / Morse (INFO 11)</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Moduł PTX16_MODS/msw.lua · Zapis per model w PTX16_MSW.cfg · Wyjścia BEZP (MSW_F), KOD (MSW_C) lub hybryda</text>
+
+ <!-- LEWA: INFO 11 SCENY + COLREG -->
+ <rect x="34" y="84" width="560" height="354" rx="10" fill="#30343A"/>
+ <rect x="42" y="92" width="544" height="338" rx="4" fill="#C6D4C0"/>
+ <text x="56" y="116" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#161C18">&lt; SCENY MSW &amp; COLREG [INFO 11]</text>
+ <text x="572" y="116" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="end" fill="#161C18">F04 Syrena &gt;</text>
+ <line x1="54" y1="126" x2="574" y2="126" stroke="#161C18" stroke-width="2"/>
+
+ <!-- 6 scen 3x2 -->
+ <rect x="56" y="138" width="166" height="68" rx="4" fill="#161C18" stroke="#161C18" stroke-width="2"/>
+ <text x="64" y="155" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#C6D4C0">S1*</text>
+ <text x="214" y="155" font-family="Consolas, monospace" font-size="11" text-anchor="end" fill="#C6D4C0">0.4s</text>
+ <text x="139" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#C6D4C0">DZIEN</text>
+ <text x="139" y="198" font-family="Consolas, monospace" font-size="11" text-anchor="middle" fill="#C6D4C0">2 fkt · KASKADA</text>
+
+ <rect x="231" y="138" width="166" height="68" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="239" y="155" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#161C18">S2*</text>
+ <text x="389" y="155" font-family="Consolas, monospace" font-size="11" text-anchor="end" fill="#161C18">0.5s</text>
+ <text x="314" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#161C18">NOC</text>
+ <text x="314" y="198" font-family="Consolas, monospace" font-size="11" text-anchor="middle" fill="#161C18">5 fkt · 0.5s/krok</text>
+
+ <rect x="406" y="138" width="166" height="68" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="414" y="155" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#161C18">S3</text>
+ <text x="564" y="155" font-family="Consolas, monospace" font-size="11" text-anchor="end" fill="#161C18">0.3s</text>
+ <text x="489" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#161C18">PORT</text>
+ <text x="489" y="198" font-family="Consolas, monospace" font-size="11" text-anchor="middle" fill="#161C18">3 fkt · CUMOW.</text>
+
+ <rect x="56" y="216" width="166" height="68" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="64" y="233" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#161C18">S4</text>
+ <text x="214" y="233" font-family="Consolas, monospace" font-size="11" text-anchor="end" fill="#161C18">0.6s</text>
+ <text x="139" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#161C18">AKCJA</text>
+ <text x="139" y="276" font-family="Consolas, monospace" font-size="11" text-anchor="middle" fill="#161C18">6 fkt · POMPA+RAD</text>
+
+ <rect x="231" y="216" width="166" height="68" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="239" y="233" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#161C18">S5*</text>
+ <text x="389" y="233" font-family="Consolas, monospace" font-size="11" text-anchor="end" fill="#161C18">0.2s</text>
+ <text x="314" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#161C18">ALARM</text>
+ <text x="314" y="276" font-family="Consolas, monospace" font-size="11" text-anchor="middle" fill="#161C18">4 fkt · BŁYSK</text>
+
+ <rect x="406" y="216" width="166" height="68" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="414" y="233" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#161C18">S6</text>
+ <text x="564" y="233" font-family="Consolas, monospace" font-size="11" text-anchor="end" fill="#161C18">0.0s</text>
+ <text x="489" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#161C18">WYLACZ</text>
+ <text x="489" y="276" font-family="Consolas, monospace" font-size="11" text-anchor="middle" fill="#161C18">0 fkt · ALL OFF</text>
+
+ <!-- 5 przycisków COLREG / Morse -->
+ <text x="56" y="306" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#161C18">GENERATOR SYGNAŁÓW COLREG / MORSE (kluczowanie F04 PWM):</text>
+ <rect x="56" y="316" width="98" height="44" rx="4" fill="#161C18" stroke="#161C18" stroke-width="2"/>
+ <text x="105" y="337" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#C6D4C0">1K(P)</text>
+ <text x="105" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#C6D4C0">W prawo</text>
+ <rect x="160" y="316" width="98" height="44" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="209" y="337" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">2K(L)</text>
+ <text x="209" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#161C18">W lewo</text>
+ <rect x="264" y="316" width="98" height="44" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="313" y="337" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">3K(W)</text>
+ <text x="313" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#161C18">Wstecz</text>
+ <rect x="368" y="316" width="98" height="44" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="417" y="337" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">1D(!)</text>
+ <text x="417" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#161C18">Uwaga / mgła</text>
+ <rect x="472" y="316" width="100" height="44" rx="4" fill="#C6D4C0" stroke="#161C18" stroke-width="2"/>
+ <text x="522" y="337" font-family="Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#161C18">SOS</text>
+ <text x="522" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" text-anchor="middle" fill="#161C18">··· --- ···</text>
+
+ <line x1="54" y1="382" x2="574" y2="382" stroke="#161C18" stroke-width="1" stroke-dasharray="4,3"/>
+ <text x="314" y="405" font-family="Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#161C18">Dotyk/ENT: Uruchom | PRZYP.: Zapisz stan do sceny | REV: STOP</text>
+
+ <!-- PRAWA: OPISY PRO -->
+ <rect x="622" y="84" width="544" height="170" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <rect x="622" y="84" width="544" height="30" rx="8" fill="#B45309"/>
+ <rect x="622" y="102" width="544" height="12" fill="#B45309"/>
+ <text x="636" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Sceny S1..S6 z kaskadą rozruchową (v30.0)</text>
+ <text x="636" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• 6 programowalnych masek bitowych (S1 DZIEN .. S6 WYLACZ) dla F01..F16 (LATCH).</text>
+ <text x="636" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Odstęp kaskady 0.0–2.0 s: sekwencyjne zapalanie pokładów/pomp bez udaru prądu.</text>
+ <text x="636" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Zapis „migawki” jednym klawiszem: ustaw funkcje na INFO 10 -&gt; przejdź na INFO 11</text>
+ <text x="646" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">i wciśnij PRZYP., aby zapisać bieżący układ jako wybraną scenę S1..S6.</text>
+ <text x="636" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Każda scena S1..S6 może mieć własny przełącznik sprzętowy HW (*) na Mapie.</text>
+ <text x="636" y="240" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#92400E" font-weight="700">• Współpracuje z wyzwalaniem HW, grupami G1..G4 (Interlock) i Slow 0–6 s z v29.</text>
+
+ <rect x="622" y="268" width="544" height="170" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="2"/>
+ <rect x="622" y="268" width="544" height="30" rx="8" fill="#0F766E"/>
+ <rect x="622" y="286" width="544" height="12" fill="#0F766E"/>
+ <text x="636" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Generator sygnałów manewrowych COLREG / Morse (v30.0)</text>
+ <text x="636" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Automatyczne kluczowanie wybranej funkcji MultiSwitch (domyślnie F04 Syrena)</text>
+ <text x="646" y="336" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">z ominięciem Slow (natychmiastowe zbocze PWM) + odsłuch tonem z radia.</text>
+ <text x="636" y="358" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F766E">1K(P)=1×krótki · 2K(L)=2×krótki · 3K(W)=3×krótki · 1D(!)=długi · SOS=···---···</text>
+ <text x="636" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Regulowany czas jednostki „kropki” (dot = 0.1..1.0 s; długa kreska = 3–4× kropka).</text>
+ <text x="636" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• Ponowne kliknięcie aktywnego sygnału lub REV/CLR przerywa nadawanie i przywraca</text>
+ <text x="646" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">poprzedni stan funkcji docelowej (np. lampy sygnałowej / szperacza).</text>
+
+ <line x1="594" y1="185" x2="620" y2="185" stroke="#1E293B" stroke-width="2" marker-end="url(#arr_v30_4)"/>
+ <line x1="594" y1="340" x2="620" y2="340" stroke="#1E293B" stroke-width="2" marker-end="url(#arr_v30_4)"/>
+
+ <!-- DOLNY PASEK KODOWANY -->
+ <rect x="34" y="458" width="1132" height="128" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+ <text x="54" y="482" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">3 tryby wyjść do EdgeTX: BEZP (MSW_F na CH1..16 + Slow), KOD (1-CH MSW_C poniżej) oraz HYBRYDA (BEZP + KOD):</text>
+ <line x1="74" y1="522" x2="1124" y2="522" stroke="#334155" stroke-width="2"/>
+ <rect x="74" y="508" width="90" height="26" rx="3" fill="#E2E8F0" stroke="#475569"/><text x="119" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#0F172A">OFF -100%</text>
+ <rect x="180" y="508" width="98" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="229" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F01 -76%</text>
+ <rect x="296" y="508" width="98" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="345" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F02 -53%</text>
+ <rect x="412" y="508" width="98" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="461" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F03 -29%</text>
+ <rect x="528" y="508" width="98" height="26" rx="3" fill="#FEF3C7" stroke="#B45309"/><text x="577" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#92400E">F04 -6%</text>
+ <rect x="644" y="508" width="98" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="693" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F05 +18%</text>
+ <rect x="760" y="508" width="98" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="809" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F06 +41%</text>
+ <rect x="876" y="508" width="98" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="925" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F07 +65%</text>
+ <rect x="992" y="508" width="128" height="26" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="1056" y="525" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#1E3A8A">F08 +88%..100%</text>
+ <text x="54" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Dla 16 funkcji okno -88%..+100% dzielone jest równo na 16 przedziałów co ~11,75% (priorytet dla funkcji chwilowych MOM oraz aktywnego kluczowania COLREG/Morse).</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 4. MultiSwitch 8–16 v3 PRO: ekran INFO 11 (6 scen S1..S6 z kaskadą + generator COLREG/Morse) oraz kanał kodowany MSW_C</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+ <p>Moduł <strong>MultiSwitch v3 PRO</strong> (<code>PTX16_MODS/msw.lua</code>) łączy 16-kanałowy panel dotykowy na <code>INFO 10</code> (wyzwalanie HW <code>*</code>, grupy wykluczania <code>G1..G4</code>, płynny <code>Slow 0.0–6.0 s</code>) z nowym ekranem operacyjnym <strong><code>INFO 11</code></strong>.</p>
+
+ <h3>6.1. Sceny S1..S6 z kaskadą rozruchową</h3>
+ <ul>
+ <li><strong>6 presetów per model:</strong> domyślnie <code>S1 DZIEN</code>, <code>S2 NOC</code>, <code>S3 PORT</code>, <code>S4 AKCJA</code>, <code>S5 ALARM</code>, <code>S6 WYLACZ</code> — każdy zapamiętuje maskę bitową aktywnych funkcji <code>LATCH</code> (<code>F01..F16</code>).</li>
+ <li><strong>Odstęp kaskady (<code>0.0..2.0 s</code>):</strong> przy wartości <code>&gt; 0.0 s</code> funkcje w scenie włączają się i wyłączają kolejno w zadanych odstępach czasu. Chroni to zasilanie BEC/pakiet przed jednoczesnym udarem prądowym i daje realistyczny efekt załączania oświetlenia pokładowego oraz pomp.</li>
+ <li><strong>Szybkie programowanie („migawka”):</strong> ustaw pożądany układ na <code>INFO 10</code>, przejdź na <code>INFO 11</code>, zaznacz docelową scenę (<code>S1..S6</code>) i naciśnij <strong><code>PRZYP.</code></strong> — bieżący stan zostanie natychmiast zapisany do sceny.</li>
+ <li><strong>Wyzwalanie sprzętowe scen:</strong> w <code>DRAZKI → MultiSwitch</code> każdej scenie <code>S1..S6</code> można przypisać fizyczny/logiczny przełącznik HW (oznaczany gwiazdką <code>*</code> i widoczny na Mapie przypisań).</li>
+ </ul>
+
+ <h3>6.2. Generator sygnałów manewrowych COLREG / Morse</h3>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Przycisk</th><th>Sekwencja</th><th>Znaczenie (MPDM / COLREG)</th></tr></thead>
+ <tbody>
+ <tr><td><code>1K(P)</code></td><td>1 krótki (<code>·</code>)</td><td>Zmieniam kurs w prawo (sterburta).</td></tr>
+ <tr><td><code>2K(L)</code></td><td>2 krótkie (<code>· ·</code>)</td><td>Zmieniam kurs w lewo (bakburta).</td></tr>
+ <tr><td><code>3K(W)</code></td><td>3 krótkie (<code>· · ·</code>)</td><td>Moje maszyny pracują wstecz.</td></tr>
+ <tr><td><code>1D(!)</code></td><td>1 długi (<code>——</code>)</td><td>Sygnał ostrzegawczy / zbliżanie do zakola / mgła.</td></tr>
+ <tr><td><code>SOS</code></td><td><code>· · · — — — · · ·</code></td><td>Międzynarodowy sygnał wzywania pomocy (Morse).</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p>W konfiguracji <code>DRAZKI → MultiSwitch</code> wybierasz <strong>funkcję docelową</strong> (domyślnie <code>F04 Syrena</code> — może to być też szperacz/lampa sygnałowa) oraz <strong>czas kropki</strong> (<code>0.1..1.0 s</code>). Podczas nadawania generator omija czas <code>Slow</code> dla ostrego kluczowania PWM, a po zakończeniu lub przerwaniu (<code>REV/CLR</code>) przywraca stan wyjściowy funkcji.</p>
+ </section>
+
+ <!-- ROZDZIAŁ 7 -->
+ <section class="chapter" id="sec-7">
+ <h2><span class="sec-num">07</span> Multi-linia D/R, Krzywe Pitch/Gaz, Asystent 12× i Kursy Żagla 4P</h2>
+ <figure class="svg-figure" data-fig="5" tabindex="0" role="button" aria-label="Powiększ Rys. 5. Multi-linia D/R (L1..L6), Krzywe Pitch/Gaz (CV1..8), Asystent Mikserów (12×) oraz Winda Żaglowa 4P na INFO 14">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650">
+ <defs>
+ <marker id="arr_v30_5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E293B"/></marker>
+ </defs>
+ <rect x="0" y="0" width="1200" height="650" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="700" text-anchor="middle" fill="#0F172A">5. Multi-linia D/R (L1..L6), Krzywe Pitch/Gaz, Asystent 12× oraz Winda Żaglowa 4P (INFO 14)</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Kaskada EdgeTX Inputs + Podwójny wykres CV1..8 + Pamięć 4 kursów żagla BEJD/POLW/BAKS/FORD (GV7) i mikro-trym foka (GV6)</text>
+
+ <!-- A: D/R -->
+ <rect x="34" y="82" width="554" height="270" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="34" y="82" width="554" height="30" rx="8" fill="#1E3A8A"/>
+ <rect x="34" y="100" width="554" height="12" fill="#1E3A8A"/>
+ <text x="50" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">A. Multi-linia D/R i Expo (DRAZKI → oś, maks. L1..L6)</text>
+ <rect x="52" y="124" width="518" height="44" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+ <text x="64" y="143" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#14532D">L1 [AKT *] D/R: 60% Expo: +35% SW: SCv FM: FM2</text>
+ <text x="64" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#166534">Najwyższy priorytet — faza precyzyjna / dokowanie / lądowanie</text>
+ <line x1="311" y1="168" x2="311" y2="180" stroke="#1E293B" stroke-width="2" marker-end="url(#arr_v30_5)"/>
+ <rect x="52" y="182" width="518" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+ <text x="64" y="201" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#1E3A8A">L2 [STBY] D/R: GV1 Expo: GV2 SW: SC- FM: WSZ.</text>
+ <text x="64" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1D4ED8">Regulacja w locie/rejsie przez zmienne GV1..9 lub DIGI S1/S2</text>
+ <line x1="311" y1="226" x2="311" y2="238" stroke="#1E293B" stroke-width="2" marker-end="url(#arr_v30_5)"/>
+ <rect x="52" y="240" width="518" height="44" rx="5" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+ <text x="64" y="259" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0F172A">L3 [BAZA] D/R: 100% Expo: +20% SW: --- FM: WSZ.</text>
+ <text x="64" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Linia domyślna na dole stosu (chroniona przed usunięciem)</text>
+ <text x="52" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• + Dodaj linię D/R (FM) wstawia linię na L1 · Priorytet w górę (^) przesuwa</text>
+ <text x="52" y="326" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• PRZYP. skacze do aktywnej / odwraca (!) / ustawia tylko bieżącą fazę FM</text>
+ <text x="52" y="343" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• Wszystkie przełączniki linii D/R widoczne są na Mapie przypisań modelu</text>
+
+ <!-- B: PITCH/GAZ -->
+ <rect x="34" y="368" width="554" height="260" rx="8" fill="#FAF5FF" stroke="#6B21A8" stroke-width="2"/>
+ <rect x="34" y="368" width="554" height="30" rx="8" fill="#6B21A8"/>
+ <rect x="34" y="386" width="554" height="12" fill="#6B21A8"/>
+ <text x="50" y="388" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">B. Krzywe sprzężone PITCH / GAZ per FM0..FM3 (MIKSER &gt; Pitch/Gaz)</text>
+ <rect x="52" y="412" width="212" height="156" rx="5" fill="#FFFFFF" stroke="#6B21A8" stroke-width="1.5"/>
+ <line x1="52" y1="490" x2="264" y2="490" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+ <line x1="158" y1="412" x2="158" y2="568" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+ <polyline points="62,438 110,458 158,468 206,458 254,438" fill="none" stroke="#6B21A8" stroke-width="3"/>
+ <polyline points="62,556 110,522 158,490 206,458 254,424" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="6,4"/>
+ <line x1="184" y1="412" x2="184" y2="568" stroke="#DC2626" stroke-width="1.5"/>
+ <text x="60" y="427" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#6B21A8">GAZ CV1..4 (pełna)</text>
+ <text x="60" y="562" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F766E">PITCH CV5..8 (przer.)</text>
+ <text x="282" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">• 4 fazy FM0..FM3 -&gt; 8 krzywych 5P:</text>
+ <text x="292" y="449" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#6B21A8">CV1..CV4 (GAZ) + CV5..CV8 (PITCH)</text>
+ <text x="282" y="474" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">• 4 gotowe presety (1 kliknięciem):</text>
+ <text x="292" y="493" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">NORMAL / IDLE-1 (V) / IDLE-2 / HOLD</text>
+ <text x="282" y="518" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• PRZYP.: szybka zamiana GAZ &lt;-&gt; PITCH</text>
+ <text x="282" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">• + Powiąż w EdgeTX: generuje linie</text>
+ <text x="292" y="555" font-family="Consolas, monospace" font-size="11.5" fill="#475569">CPG_G (CH Gazu) i CPG_P (CH Skoku)</text>
+ <text x="52" y="596" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">Pionowa czerwona linia śledzi pozycję drążka gazu THR na żywo.</text>
+
+ <!-- C: ASYSTENT 12x + WINDA 4P v30.0 -->
+ <rect x="612" y="82" width="554" height="546" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <rect x="612" y="82" width="554" height="30" rx="8" fill="#B45309"/>
+ <rect x="612" y="100" width="554" height="12" fill="#B45309"/>
+ <text x="628" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">C. Asystent Mikserów v2 (12×) + Winda Żaglowa 4P (v30.0)</text>
+
+ <rect x="628" y="122" width="522" height="34" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+ <text x="640" y="143" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#475569">1–7 (Lotnicze): Butterfly · Combi · V-Tail · Delta · Snap-Flap · 2×Silnik · Różnic. lotek</text>
+
+ <rect x="628" y="164" width="522" height="62" rx="6" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+ <text x="640" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">#8 KLON KANAŁU (MA_CL) · #9 ZERO-TURN 2× silnik (MA_ZT)</text>
+ <text x="640" y="201" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">Klon: SLAVE / KOPIA. Zero-Turn: MotL/R = THR ± STEER (schemat napędu: Rys. 6 poniżej).</text>
+ <text x="640" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Przy |THR| &lt;= 12% i skręcie — śruby przeciwbieżne (baner „OBROT W MIEJSCU!”).</text>
+
+ <rect x="628" y="236" width="522" height="224" rx="6" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>
+ <text x="640" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#312E81">#10 WINDA ŻAGLOWA NSS + PAMIĘĆ 4 KURSÓW (MA_SW) [v30.0]</text>
+ <text x="640" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B">• 3 tryby pracy windy: DRĄŻEK / KURSY 4P (GV7) / HYBRYDA (Kursy + korekta drążkiem).</text>
+ <text x="640" y="297" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B">• 4 zapamiętane pozycje bębna (INFO 14): BEJD (-85%), POLW (-25%), BAKS (+35%), FORD (+90%).</text>
+ <text x="640" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Mikro-trym foka na GV6 (przyciski Fok− / Fok+ na INFO 14 lub pokrętło S1/S2/LS/RS).</text>
+ <text x="640" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1E293B">• Płynny powrót po szkwale: natychmiastowe wyluzowanie (0..40%) + płynny Slow Down (0–5 s).</text>
+ <!-- Mini makieta INFO 14 -->
+ <rect x="642" y="348" width="494" height="98" rx="5" fill="#C6D4C0" stroke="#161C18" stroke-width="1.5"/>
+ <text x="652" y="365" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#161C18">INFO 14: KURSY ŻAGLA 4P (GV7 = -25% · FOK GV6 = +6%)</text>
+ <rect x="652" y="374" width="112" height="32" rx="3" fill="#C6D4C0" stroke="#161C18" stroke-width="1.5"/><text x="708" y="394" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#161C18">BEJD -85%</text>
+ <rect x="772" y="374" width="112" height="32" rx="3" fill="#161C18" stroke="#161C18" stroke-width="1.5"/><text x="828" y="394" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#C6D4C0">POLW -25%</text>
+ <rect x="892" y="374" width="112" height="32" rx="3" fill="#C6D4C0" stroke="#161C18" stroke-width="1.5"/><text x="948" y="394" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#161C18">BAKS +35%</text>
+ <rect x="1012" y="374" width="112" height="32" rx="3" fill="#C6D4C0" stroke="#161C18" stroke-width="1.5"/><text x="1068" y="394" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#161C18">FORD +90%</text>
+ <rect x="652" y="414" width="106" height="24" rx="3" fill="#C6D4C0" stroke="#161C18"/><text x="705" y="430" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#161C18">FOK − (GV6)</text>
+ <rect x="766" y="414" width="106" height="24" rx="3" fill="#C6D4C0" stroke="#161C18"/><text x="819" y="430" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#161C18">FOK + (GV6)</text>
+ <rect x="880" y="414" width="244" height="24" rx="3" fill="#161C18"/><text x="1002" y="430" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#C6D4C0">SZKWAŁ +20% (SlowDn 1.5s)</text>
+
+ <rect x="628" y="470" width="522" height="68" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+ <text x="640" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#14532D">#11 STER STRUMIENIOWY — Bow Thruster (MA_BT)</text>
+ <text x="640" y="509" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#1E293B">Sterowanie z RUD/AIL/S1 (baza 0% dla ESC dwukierunkowego) + automatyczne</text>
+ <text x="640" y="526" font-family="Segoe UI, Arial, sans-serif" font-size="11.1" fill="#166534">odcięcie powyżej progu gazu |THR| &lt; X% na L09 (+ opcjonalny SW główny).</text>
+
+ <rect x="628" y="546" width="522" height="68" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+ <text x="640" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">#12 DŹWIG / ARMATKA 2D (MA_TR)</text>
+ <text x="640" y="585" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" fill="#1E293B">2 niezależne osie: Obrót (Pan) + Elewacja (Tilt), zakresy 20..100%,</text>
+ <text x="640" y="602" font-family="Segoe UI, Arial, sans-serif" font-size="11.1" fill="#475569">wbudowane spowolnienie Slow Up/Dn (0.0–6.0 s) + przełącznik trybu i FM0..8.</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 5. Multi-linia D/R (L1..L6), Krzywe Pitch/Gaz (CV1..8), Asystent Mikserów (12×) oraz Winda Żaglowa 4P na INFO 14</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+
+ <h3>7.1. Multi-linia D/R i Expo (<code>DRAZKI → oś</code>, L1..L6)</h3>
+ <p>Każda z 4 głównych osi obsługuje do <strong>6 linii wejścia EdgeTX</strong> ocenianych od góry (<code>L1 → L6</code>). <code>+ Dodaj linie D/R (FM)</code> wstawia linię warunkową na <code>L1</code>, <code>Priorytet w gore (^)</code> podnosi wybraną linię, a <code>REV/CLR</code> na <code>Usun linie D/R</code> usuwa zbędną linię (chroniąc ostatnią bazową).</p>
+
+ <h3>7.2. Krzywe sprzężone <code>PITCH / GAZ</code> per FM0..FM3 (<code>MIKSER → Krzywe Pitch/Gaz</code>)</h3>
+ <ul>
+ <li>Wspólna edycja dwóch 5-punktowych krzywych dla faz <code>FM0..FM3</code>: <code>CV1..CV4</code> (GAZ) i <code>CV5..CV8</code> (PITCH). Klawisz <code>PRZYP.</code> przełącza aktywną krzywą.</li>
+ <li><strong>4 presety:</strong> <code>NORMAL (0–100)</code>, <code>IDLE-1 (V-80)</code>, <code>IDLE-2 (100%)</code>, <code>HOLD (0% Gaz)</code>. Przycisk <code>+ Powiaz w EdgeTX</code> generuje linie <code>CPG_G</code> i <code>CPG_P</code>.</li>
+ </ul>
+
+ <h3>7.3. Asystent Mikserów v2 — 12 szablonów (<code>MIKSER → + Asystent mikserow</code>)</h3>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Nr</th><th>Szablon</th><th>Tag ETX</th><th>Zastosowanie i generowane miksery</th></tr></thead>
+ <tbody>
+ <tr><td><strong>1–7</strong></td><td><strong>Lotnicze (7 szablonów)</strong></td><td><code>MA_BF..DF</code></td><td><code>BUTTERFLY</code>, <code>COMBI</code>, <code>MOTYL (V-Tail)</code>, <code>DELTA</code>, <code>SNAP-FLAP</code>, <code>2× SILNIK</code>, <code>RÓŻNICOWANIE LOTEK</code> (GV1..9, SW, FM0..8).</td></tr>
+ <tr><td><strong>8</strong></td><td><strong>KLON KANAŁU</strong></td><td><code>MA_CL</code></td><td>Klonowanie Master <code>CH</code> → Klon <code>CH</code> (<code>SLAVE</code> lub <code>KOPIA</code>) + opcjonalne kopiowanie wyjścia (limity, subtrim, PPM, krzywa).</td></tr>
+ <tr><td><strong>9</strong></td><td><strong>ZERO-TURN (2× silnik)</strong></td><td><code>MA_ZT</code></td><td>Napęd różnicowy holowników/czołgów (<code>MotL / MotR = THR ± STEER</code>, oś <code>RUD/AIL</code>, rewers prawego ESC, baner <code>OBROT W MIEJSCU!</code>).</td></tr>
+ <tr><td><strong>10</strong></td><td><strong>WINDA ŻAGLOWA + Kursy 4P</strong> <span class="tag-new">v30.0</span></td><td><code>MA_SW</code></td><td>Grot (<code>CH_A</code>) + Fok (<code>CH_B</code>), 3 tryby (<code>DRĄŻEK / KURSY 4P / HYBRYDA</code>), 4 pozycje kursów <code>GV7</code>, mikro-trym foka <code>GV6</code>, płynny powrót po szkwale <code>Slow Down</code> + ekran <code>INFO 14</code>.</td></tr>
+ <tr><td><strong>11</strong></td><td><strong>STER STRUMIENIOWY</strong></td><td><code>MA_BT</code></td><td><em>Bow Thruster</em> na osi <code>RUD/AIL/S1</code> (baza <code>0%</code>) z automatycznym odcięciem powyżej progu gazu <code>|THR| &lt; X%</code> na <code>L09</code>.</td></tr>
+ <tr><td><strong>12</strong></td><td><strong>DŹWIG / ARMATKA 2D</strong></td><td><code>MA_TR</code></td><td>2 osie <code>Pan + Tilt</code> z zakresami <code>20..100%</code> i płynnym spowolnieniem <code>Slow Up/Dn (0.0–6.0 s)</code>.</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3 id="sec-7-zt">7.3.1. Schemat szczegółowy: #8 KLON KANAŁU (<code>MA_CL</code>) i #9 ZERO-TURN — napęd różnicowy (<code>MA_ZT</code>)</h3>
+ <figure class="svg-figure" data-fig="6" tabindex="0" role="button" aria-label="Powiększ Rys. 6. Asystent Mikserów: #8 KLON KANAŁU (MA_CL) oraz #9 ZERO-TURN — 2× silnik różnicowy (zielony MotL+ naprzód, czerwony MotR− wstecz, obrót PIVOT)">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340">
+ <defs>
+ <marker id="arr_zt_red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#DC2626"/></marker>
+ <marker id="arr_zt_grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803D"/></marker>
+ <marker id="arr_zt_amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/></marker>
+ </defs>
+ <rect x="0" y="0" width="1200" height="340" fill="#FFFFFF"/>
+ <text x="600" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="19.5" font-weight="700" text-anchor="middle" fill="#0F172A">6. Asystent Mikserów: #8 KLON KANAŁU (MA_CL) oraz #9 ZERO-TURN — 2× silnik różnicowy (MA_ZT)</text>
+ <text x="600" y="53" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Klonowanie kanałów (SLAVE/KOPIA) oraz przeciwbieżny obrót w miejscu (PIVOT: zielony MotL + naprzód, czerwony MotR − wstecz)</text>
+
+ <!-- LEWA: #8 KLON KANAŁU -->
+ <rect x="34" y="72" width="540" height="248" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="34" y="72" width="540" height="32" rx="8" fill="#0F766E"/>
+ <rect x="34" y="90" width="540" height="14" fill="#0F766E"/>
+ <text x="50" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">A. Asystent #8: KLON KANAŁU (tag MA_CL)</text>
+ <rect x="52" y="120" width="132" height="66" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+ <text x="118" y="146" font-family="Consolas, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#134E4A">MASTER</text>
+ <text x="118" y="168" font-family="Consolas, Menlo, monospace" font-size="12" text-anchor="middle" fill="#0F766E">CH1 (LotkL)</text>
+ <line x1="184" y1="153" x2="262" y2="153" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arr_zt_grn)"/>
+ <text x="223" y="142" font-family="Consolas, Menlo, monospace" font-size="10.2" font-weight="700" text-anchor="middle" fill="#0F766E">SLAVE / KOPIA</text>
+ <text x="223" y="170" font-family="Consolas, Menlo, monospace" font-size="10.2" text-anchor="middle" fill="#475569">%/GV · NOR/REV</text>
+ <rect x="266" y="120" width="144" height="66" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.5"/>
+ <text x="338" y="146" font-family="Consolas, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#14532D">KLON</text>
+ <text x="338" y="168" font-family="Consolas, Menlo, monospace" font-size="12" text-anchor="middle" fill="#15803D">CH5 (LotkL2)</text>
+ <rect x="424" y="120" width="132" height="66" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+ <text x="490" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="700" text-anchor="middle" fill="#0F172A">+ Kopia wyjścia</text>
+ <text x="490" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#475569">Min/Max, Subtrim,</text>
+ <text x="490" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="middle" fill="#475569">PPM, Sym., Krzywa</text>
+ <text x="52" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• <tspan font-weight="700">SLAVE (Żywy):</tspan> CH docelowy pobiera sygnał z CH źródłowego — zmiany</text>
+ <text x="62" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#334155">mikserów na Masterze działają automatycznie również na Klonie.</text>
+ <text x="52" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• <tspan font-weight="700">KOPIA (Miks):</tspan> powiela każdą linię miksera osobno z przeliczeniem</text>
+ <text x="62" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#334155">skali i polaryzacji — oba kanały można dalej dostrajać niezależnie.</text>
+ <text x="52" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#475569">Zastosowanie: 2 serwa wysokości/kierunku, podwójne klapy, sprzężone stery.</text>
+
+ <!-- PRAWA: #9 ZERO-TURN (PRZYWRÓCONY SCHEMAT KADŁUBA Z ZIELONYM I CZERWONYM NAPĘDEM) -->
+ <rect x="594" y="72" width="572" height="248" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <rect x="594" y="72" width="572" height="32" rx="8" fill="#B45309"/>
+ <rect x="594" y="90" width="572" height="14" fill="#B45309"/>
+ <text x="610" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">B. Asystent #9: ZERO-TURN — 2× silnik różnicowy (tag MA_ZT)</text>
+
+ <!-- Kadłub + Zielony napęd MotL+ + Czerwony napęd MotR- + PIVOT -->
+ <rect x="630" y="126" width="132" height="164" rx="28" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+ <text x="696" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400E">DZIOB / PRZOD</text>
+ <rect x="618" y="176" width="22" height="72" rx="4" fill="#15803D"/>
+ <line x1="629" y1="172" x2="629" y2="132" stroke="#15803D" stroke-width="3" marker-end="url(#arr_zt_grn)"/>
+ <text x="629" y="266" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#15803D">MotL +</text>
+ <rect x="752" y="176" width="22" height="72" rx="4" fill="#DC2626"/>
+ <line x1="763" y1="252" x2="763" y2="292" stroke="#DC2626" stroke-width="3" marker-end="url(#arr_zt_red)"/>
+ <text x="763" y="168" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#DC2626">MotR −</text>
+ <path d="M 674 208 A 24 24 0 1 1 718 208" fill="none" stroke="#B45309" stroke-width="2.5" marker-end="url(#arr_zt_amb)"/>
+ <text x="696" y="230" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#92400E">PIVOT</text>
+
+ <!-- Równania i opis -->
+ <text x="802" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Równania miksowania (2× ESC dwukierunkowe):</text>
+ <rect x="802" y="148" width="346" height="48" rx="5" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+ <text x="812" y="168" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#15803D">CH_L (MotL) = THR × W_gaz + STEER × W_obrot</text>
+ <text x="812" y="186" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#DC2626">CH_R (MotR) = THR × W_gaz − STEER × W_obrot</text>
+ <text x="802" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• Oś skrętu: RUD lub AIL; opcja „Odwróć prawy silnik”</text>
+ <text x="802" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• Obrót w miejscu: przy |THR| &lt;= 12% śruby pracują</text>
+ <text x="812" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#334155">przeciwbieżnie (sygnalizacja „OBROT W MIEJSCU!”)</text>
+ <text x="802" y="273" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" fill="#1E293B">• Przełącznik SW + FM0..8 włączają/wyłączają różnicowanie</text>
+ <text x="802" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="11.3" font-weight="700" fill="#92400E">• Współpracuje z Napędem PRO: Balans 2×ESC (CV10/11)</text>
+ <text x="812" y="309" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#475569">i Ogranicznikiem makietowym FWD (GV8) z rozdziału 8.</text>
+ </svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 6. Asystent Mikserów: #8 KLON KANAŁU (MA_CL) oraz #9 ZERO-TURN — 2× silnik różnicowy (zielony MotL+ naprzód, czerwony MotR− wstecz, obrót PIVOT)</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+ </figure>
+ <div class="callout callout-ok">
+ <strong>Jak działają kolory napędu na Rys. 6B (Zero-Turn):</strong> przy drążku gazu w neutrum (<code>|THR| &lt;= 12%</code>) i wychyleniu skrętu w prawo <strong>lewy silnik (zielony <code>MotL +</code>)</strong> podaje ciąg naprzód, a <strong>prawy silnik (czerwony <code>MotR −</code>)</strong> ciąg wstecz — kadłub obraca się w miejscu wokół własnej osi (<strong>PIVOT</strong>). Aby wyrównać różnice obu silników/śrub naprzód i wstecz, połącz szablon #9 z modułem <strong>Balans 2×ESC (<code>CV10/CV11</code>)</strong> opisanym w rozdziale 8.2.
+ </div>
+
+ <h3>7.4. Pamięć 4 kursów żagla i obsługa ekranu <code>INFO 14</code> <span class="tag-new">v30.0</span></h3>
+ <ul>
+ <li><strong>4 zapamiętane pozycje bębna (<code>GV7</code>):</strong> <code>BEJD</code> (domyślnie <code>-85%</code>), <code>POLW</code> (<code>-25%</code>), <code>BAKS</code> (<code>+35%</code>) i <code>FORD</code> (<code>+90%</code>). Wartości dopasujesz indywidualnie do modelu w <code>MIKSER → Asystent → #10 Winda Żaglowa</code>.</li>
+ <li><strong>3 tryby pracy:</strong> <code>DRĄŻEK</code> (klasyczne sterowanie drążkiem), <code>KURSY 4P</code> (pozycja z <code>GV7</code> wybierana dotykiem na <code>INFO 14</code>) oraz <code>HYBRYDA</code> (baza z 4 kursów + płynna korekta drążkiem).</li>
+ <li><strong>Mikro-trym foka (<code>GV6</code>) i Szkwał:</strong> przyciski <code>FOK − / +</code> na <code>INFO 14</code> doregulowują otwarcie foka względem grota (<code>REV/CLR</code> zeruje na <code>0%</code>). Klawisz <strong><code>PRZYP.</code></strong> lub dolny kafelek włącza natychmiastowe wyluzowanie szkwałowe, a po zwolnieniu żagle wracają płynnie w zadanym czasie <code>Slow Down (0.0–5.0 s)</code>.</li>
+ </ul>
+ </section>
+
+ <!-- ROZDZIAŁ 8: NOWY v30.0 -->
+ <section class="chapter" id="sec-8">
+ <h2><span class="sec-num">08</span> Napęd PRO: Ogranicznik makietowy, Tempomat i Balans 2×ESC <span class="tag-new">NOWOŚĆ v30.0</span></h2>
+ <figure class="svg-figure" data-fig="7" tabindex="0" role="button" aria-label="Powiększ Rys. 7. Moduły v30.0: Ogranicznik FWD (GV8) + Tempomat (GV9), Balans 2×ESC (CV10/CV11), Prędkość GPS Froude oraz Checklista/Metryczka">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620">
+ <rect x="0" y="0" width="1200" height="620" fill="#FFFFFF"/>
+ <text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">7. Pakiet v30.0: Napęd PRO (Limit FWD + Tempomat), Balans 2×ESC, Prędkość GPS i Metryczka</text>
+ <text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Moduły drive_pro.lua (PTX16_DRV.cfg · GV8/GV9 + CV10/CV11) oraz scale_ops.lua (PTX16_OPS.cfg · INFO 12 / INFO 13)</text>
+
+ <!-- BLOK 1: OGRANICZNIK FWD + TEMPOMAT -->
+ <rect x="30" y="80" width="560" height="252" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+ <rect x="30" y="80" width="560" height="30" rx="8" fill="#1E3A8A"/>
+ <rect x="30" y="98" width="560" height="12" fill="#1E3A8A"/>
+ <text x="44" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">A. Ogranicznik makietowy FWD (GV8) + Tempomat (GV9) — DRAZKI &gt; Napęd PRO</text>
+
+ <!-- Pasek gazu -100 .. 0 .. +70% (limit) .. +100% -->
+ <rect x="52" y="128" width="516" height="34" rx="4" fill="#E2E8F0" stroke="#334155" stroke-width="1.5"/>
+ <rect x="54" y="130" width="256" height="30" fill="#FEE2E2"/>
+ <rect x="310" y="130" width="179" height="30" fill="#DBEAFE"/>
+ <rect x="489" y="130" width="77" height="30" fill="#CBD5E1"/>
+ <line x1="310" y1="122" x2="310" y2="168" stroke="#0F172A" stroke-width="2.5"/>
+ <line x1="489" y1="120" x2="489" y2="170" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+ <text x="182" y="150" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#991B1B">WSTECZ: PEŁNE 100% (HAMOWANIE!)</text>
+ <text x="400" y="150" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#1E3A8A">NAPRZÓD: LIMIT 70% (GV8)</text>
+ <text x="527" y="150" font-family="Consolas, monospace" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748B">BLOK.</text>
+
+ <text x="52" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• <tspan font-weight="700">Asymetria bezpieczeństwa:</tspan> ograniczany jest wyłącznie gaz NAPRZÓD (30..100% ręcznie</text>
+ <text x="62" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">lub płynnie pokrętłem S1/S2/LS/RS). Bieg WSTECZ zachowuje 100% mocy do awaryjnego hamowania.</text>
+ <text x="52" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">• <tspan font-weight="700">Tempomat marszowy (GV9):</tspan> utrzymuje stałą prędkość (10..100%) po aktywacji przełącznikiem</text>
+ <text x="62" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1E293B">lub przyciskiem ENTER (zapisuje bieżące wychylenie drążka THR).</text>
+ <rect x="52" y="268" width="516" height="48" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+ <text x="64" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#991B1B">Natychmiastowe rozłączenie awaryjne tempomatu:</text>
+ <text x="64" y="306" font-family="Consolas, monospace" font-size="11.5" fill="#7F1D1D">Cofnięcie drążka THR &lt; −15% LUB aktywacja NOT-AUS LUB REV/CLR -&gt; CRU OFF!</text>
+
+ <!-- BLOK 2: BALANS 2xESC -->
+ <rect x="610" y="80" width="560" height="252" rx="8" fill="#F8FAFC" stroke="#B45309" stroke-width="2"/>
+ <rect x="610" y="80" width="560" height="30" rx="8" fill="#B45309"/>
+ <rect x="610" y="98" width="560" height="12" fill="#B45309"/>
+ <text x="624" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">B. Balans napędu 2-śrubowego (CV10 / CV11) — SERWO &gt; Balans 2×ESC</text>
+
+ <!-- Wykres 2 krzywych 9P -->
+ <rect x="630" y="124" width="214" height="190" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.5"/>
+ <line x1="630" y1="219" x2="844" y2="219" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+ <line x1="737" y1="124" x2="737" y2="314" stroke="#CBD5E1" stroke-dasharray="3,3"/>
+ <!-- Martwa strefa highlight -->
+ <rect x="723" y="213" width="28" height="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+ <!-- Lewy ESC (CV10) -->
+ <polyline points="640,304 686,262 723,219 751,219 794,174 834,132" fill="none" stroke="#1E3A8A" stroke-width="2.5"/>
+ <!-- Prawy ESC (CV11) skorygowany -->
+ <polyline points="640,286 686,253 723,219 751,219 794,183 834,148" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+ <text x="638" y="140" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#1E3A8A">CH_L (CV10)</text>
+ <text x="638" y="155" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#DC2626">CH_R (CV11)</text>
+ <text x="737" y="307" font-family="Consolas, monospace" font-size="10" text-anchor="middle" fill="#92400E">Strefa martwa L/R</text>
+
+ <text x="860" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Niezależna kompensacja 2 śrub:</text>
+ <text x="860" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#334155">• <tspan font-weight="700">Balans FWD:</tspan> −25% .. +25%</text>
+ <text x="860" y="186" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#334155">• <tspan font-weight="700">Balans REV:</tspan> −35% .. +35%</text>
+ <text x="870" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">(kompensacja efektu śruby na wstecznym!)</text>
+ <text x="860" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#334155">• <tspan font-weight="700">Martwa strefa:</tspan> 0..15% osobno L i R</text>
+ <text x="870" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">(równy moment startu obu ESC)</text>
+ <text x="860" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#334155">• <tspan font-weight="700">Zapis natywny:</tspan> generuje krzywe 9P</text>
+ <text x="870" y="286" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#B45309">CV10 (CH_L) i CV11 (CH_R)</text>
+ <text x="870" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">i automatycznie podpina do wyjść serw.</text>
+
+ <!-- BLOK 3: PRĘDKOŚĆ MAKIETOWA GPS -->
+ <rect x="30" y="352" width="560" height="246" rx="8" fill="#F0F9FF" stroke="#0369A1" stroke-width="2"/>
+ <rect x="30" y="352" width="560" height="30" rx="8" fill="#0369A1"/>
+ <rect x="30" y="370" width="560" height="12" fill="#0369A1"/>
+ <text x="44" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">C. Prędkość makietowa GPS — STOPER &gt; Prędkość GPS + INFO 12</text>
+ <rect x="50" y="396" width="210" height="114" rx="6" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+ <text x="155" y="418" font-family="Consolas, monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0369A1">SKALA 1:50 · FROUDE</text>
+ <text x="155" y="458" font-family="Consolas, monospace" font-size="28" font-weight="700" text-anchor="middle" fill="#0F172A">14.2 kt</text>
+ <text x="155" y="480" font-family="Consolas, monospace" font-size="11.5" text-anchor="middle" fill="#475569">Rzecz.: 3.7 km/h (×7.07)</text>
+ <text x="155" y="499" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#15803D">CEL: 18 kt · OK</text>
+ <text x="278" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">12 skal redukcyjnych:</text>
+ <text x="278" y="433" font-family="Consolas, monospace" font-size="11" fill="#334155">1:10, 15, 20, 25, 35, 48, 50, 72, 100, 144, 200, 350</text>
+ <text x="278" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">2 prawa przeliczania:</text>
+ <text x="278" y="477" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="700">Froude (statki):</tspan> V_skala = V_GPS × √S</text>
+ <text x="278" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="700">Liniowy (samoloty/auta):</tspan> V_skala = V_GPS × S</text>
+ <text x="50" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">• <tspan font-weight="700">Alarm nadmiernej fali:</tspan> gdy V_skala przekroczy cel (np. 18 kt), pasek odwraca kontrast.</text>
+ <text x="50" y="560" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#1E293B">• Źródło: telemetria GSpd (km/h lub kt). Rekordy Vmax (makietowy i rzecz.) zerowane REV/CLR.</text>
+ <text x="50" y="582" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569">• Na ekranie INFO 12 klawisz PRZYP. przełącza wyświetlanie węzły (kt) &lt;-&gt; km/h.</text>
+
+ <!-- BLOK 4: CHECKLISTA + METRYCZKA + MOTOGODZINY -->
+ <rect x="610" y="352" width="560" height="246" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+ <rect x="610" y="352" width="560" height="30" rx="8" fill="#15803D"/>
+ <rect x="610" y="370" width="560" height="12" fill="#15803D"/>
+ <text x="624" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">D. Checklista startowa + Metryczka + Motogodziny — PAMIEC + INFO 13</text>
+ <rect x="630" y="396" width="246" height="148" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+ <text x="642" y="416" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#15803D">[✓] 1. Smarowanie wałów</text>
+ <text x="642" y="436" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#15803D">[✓] 2. Korek zęzowy</text>
+ <text x="642" y="456" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#15803D">[✓] 3. Uszczelka pokładu</text>
+ <text x="642" y="476" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#15803D">[✓] 4. Test pompy wody</text>
+ <text x="642" y="496" font-family="Consolas, monospace" font-size="11.5" fill="#475569">[ ] 5. Syrena i MSW</text>
+ <text x="642" y="516" font-family="Consolas, monospace" font-size="11.5" fill="#475569">[ ] 6. Failsafe OK</text>
+ <text x="642" y="536" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#166534">POSTĘP: 4/6 (4 szablony)</text>
+
+ <text x="892" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Metryczka techniczna (SD):</text>
+ <text x="892" y="436" font-family="Consolas, monospace" font-size="11.5" fill="#334155">Pakiet: 3S 5000 LiFe</text>
+ <text x="892" y="455" font-family="Consolas, monospace" font-size="11.5" fill="#334155">Balast: 1.4 kg</text>
+ <text x="892" y="474" font-family="Consolas, monospace" font-size="11.5" fill="#334155">Śruba: 2×40mm mos.</text>
+ <line x1="892" y1="488" x2="1152" y2="488" stroke="#CBD5E1"/>
+ <text x="892" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Motogodziny &amp; Serwis:</text>
+ <text x="892" y="528" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Czas pracy silnika (MTH)</text>
+ <text x="892" y="546" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155">• Interwał serwisu (np. 10 h):</text>
+ <text x="630" y="576" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#166534">4 wbudowane szablony checklisty: <tspan font-weight="700">1. Statek NS · 2. Żaglówka NSS · 3. Samolot RC · 4. Model uwięziowy (F2B/F4B)</tspan>.</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 7. Moduły v30.0: Ogranicznik FWD (GV8) + Tempomat (GV9), Balans 2×ESC (CV10/CV11), Prędkość GPS Froude oraz Checklista/Metryczka</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+
+ <h3>8.1. Ogranicznik prędkości makietowej FWD + Tempomat (<code>DRAZKI → Napęd PRO</code>)</h3>
+ <p>Moduł <code>PTX16_MODS/drive_pro.lua</code> (zapis per model w <code>PTX16_DRV.cfg</code>) pozwala ograniczyć maksymalną moc naprzód do realistycznej prędkości makietowej bez utraty zdolności hamowania awaryjnego:</p>
+ <ul>
+ <li><strong>Asymetryczny limit <code>FWD</code> (<code>GV8</code>):</strong> ustawiany ręcznie (<code>30..100%</code>) lub w locie wybranym potencjometrem/suwakiem (<code>S1 / S2 / LS / RS</code>). Generuje miksery ograniczające wyłącznie dodatnią połówkę drążka gazu, podczas gdy <strong>bieg wstecz zachowuje 100% mocy</strong> (szybkie zatrzymanie ciężkiej makiety przed pomostem lub boją).</li>
+ <li><strong>Tempomat marszowy (<code>GV9</code>):</strong> utrzymuje stałą prędkość marszową (<code>10..100%</code>) zadaną przełącznikiem <code>SW</code> lub klawiszem <code>ENTER</code> (zapamiętuje bieżącą pozycję drążka gazu).</li>
+ <li><strong>3 niezależne zabezpieczenia rozłączające tempomat:</strong> cofnięcie drążka gazu <code>THR &lt; −15%</code>, załączenie odcięcia <code>NOT-AUS</code> lub wciśnięcie <code>REV/CLR</code> natychmiast wyłącza tempomat i oddaje pełną kontrolę drążkowi.</li>
+ </ul>
+
+ <h3>8.2. Balans napędu 2-śrubowego (<code>SERWO → Balans 2×ESC</code>)</h3>
+ <ul>
+ <li><strong>Osobna korekta <code>FWD</code> i <code>REV</code>:</strong> w modelach dwuśrubowych (holowniki, kutry, okręty) śruby i regulatory mają inną charakterystykę naprzód i wstecz. Moduł pozwala ustawić osobny balans <code>FWD (−25..+25%)</code> i osobny <code>REV (−35..+35%)</code> — ujemna wartość przyhamowuje lewy ESC, dodatnia prawy.</li>
+ <li><strong>Niezależna martwa strefa <code>Deadband L / R (0..15%)</code>:</strong> wyrównuje próg ruszania obu regulatorów przy minimalnym wychyleniu drążka.</li>
+ <li><strong>Natywny zapis do EdgeTX:</strong> funkcja <code>Zastosuj</code> generuje dwie 9-punktowe krzywe <strong><code>CV10</code> (Lewy ESC)</strong> i <strong><code>CV11</code> (Prawy ESC)</strong> i przy włączonej opcji <code>Podepnij do wyjść</code> przypisuje je bezpośrednio do wybranych kanałów wyjściowych <code>CH_L / CH_R</code>.</li>
+ </ul>
+ </section>
+
+ <!-- ROZDZIAŁ 9 -->
+ <section class="chapter" id="sec-9">
+ <h2><span class="sec-num">09</span> Audytor, Profile pakietów (Sag/ETA), Race Timer, GPS i Metryczka</h2>
+
+ <h3>9.1. Audytor Bezpieczeństwa Modelu (<code>PAMIEC → Audytor bezp. modelu</code>)</h3>
+ <p>Skaner uruchamiany z menu <code>PAMIEC</code> lub jednym klawiszem <code>REV/CLR</code> z <strong>Mapy przypisań</strong>. Wykonuje <strong>8 kontroli na żywo</strong> (<code>OK / OSTR / BLAD</code>):</p>
+ <ol>
+ <li><strong>Konflikty <code>L08..L16</code>:</strong> nakładanie slotów między Trenerem (<code>L10..13</code>), Sekwencerem (<code>L14..16</code>), MultiPos 2×SW (<code>L08..16</code>) i Sterem strumieniowym (<code>L09</code>).</li>
+ <li><strong>Odcięcie <code>NOT-AUS</code>:</strong> weryfikacja obecności <code>SF Override</code> na kanale gazu.</li>
+ <li><strong>Failsafe modułu RF:</strong> alarmuje, gdy aktywny moduł <code>INT/EXT</code> ma status <code>Not Set</code>.</li>
+ <li><strong>Limit 64 linii miksera EdgeTX:</strong> ostrzeżenie od 52 linii, błąd od 60 linii.</li>
+ <li><strong>Konflikty kanałów:</strong> wykrywa zapis na tym samym <code>CH1..CH16</code> przez więcej niż jeden moduł.</li>
+ <li><strong>Klamra / Test serwa:</strong> sprawdza, czy nie pozostała aktywna klamra <code>Abgleichhilfe (_PTX_)</code> lub <code>Testlauf</code>.</li>
+ <li><strong>Checklista SAFETY:</strong> weryfikuje aktywność kontroli startowej.</li>
+ <li><strong>Alarm pakietu <code>mAh</code> / napięcia:</strong> raportuje zużycie baterii i status alarmu.</li>
+ </ol>
+
+ <h3>9.2. Profile pakietów, filtr przysiadu (Sag) i ETA (<code>USTAW. → Czujniki → Pakiet mAh</code>) <span class="tag-new">v30.0</span></h3>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Chemia</th><th>Napięcie nom. / celę</th><th>Próg ostrzeżenia (WARN)</th><th>Próg krytyczny (CRIT)</th></tr></thead>
+ <tbody>
+ <tr><td><strong>LiPo</strong></td><td><code>3.70 V</code></td><td><code>3.55 V/c</code></td><td><code>3.35 V/c</code></td></tr>
+ <tr><td><strong>LiFe (LiFePO4)</strong></td><td><code>3.20 V</code></td><td><code>3.05 V/c</code></td><td><code>2.85 V/c</code></td></tr>
+ <tr><td><strong>Pb (ołowiowy / żelowy)</strong></td><td><code>2.00 V</code></td><td><code>1.97 V/c</code></td><td><code>1.90 V/c</code></td></tr>
+ <tr><td><strong>NiMH</strong></td><td><code>1.20 V</code></td><td><code>1.08 V/c</code></td><td><code>0.98 V/c</code></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <ul>
+ <li><strong>Autodetekcja cel (<code>AUTO</code> lub ręcznie <code>2..12S</code>) + Filtr przysiadu <code>Sag (0..10 s)</code>:</strong> alarm napięciowy na diodzie <code>PALIW</code> uruchamia się dopiero wtedy, gdy napięcie na celę utrzymuje się poniżej progu przez pełne <code>N</code> sekund — eliminuje to fałszywe alarmy przy krótkich impulsach pełnego gazu lub włączeniu pompy.</li>
+ <li><strong>Średni prąd i szacowany czas <code>ETA</code>:</strong> na podstawie pozostałej pojemności <code>mAh</code> i uśrednionego poboru prądu <code>Curr</code> system wylicza pozostały czas pracy w minutach (<code>~XX min</code>). Po wymianie pakietu wyzeruj licznik klawiszem <code>ENTER</code> lub <code>REV/CLR</code>.</li>
+ </ul>
+
+ <h3>9.3. Stoper zawodniczy (<code>STOPER → Stoper zawodniczy</code>)</h3>
+ <ul>
+ <li><strong>5 presetów:</strong> <code>NS 1:00+7:00</code>, <code>NSS 2:00+10:00</code>, <code>Bieg 0:30+5:00</code>, <code>Sprint 0:15+3:00</code> oraz <code>Wlasny</code> (przygotowanie <code>0..5 min</code>, bieg <code>0:30..30:00</code>).</li>
+ <li><strong>Sterowanie i zapis:</strong> <code>ENTER</code> (Start/Pauza), <code>REV/CLR</code> (Reset) lub przełącznik HW. Odliczanie 60 s, 30 s i ostatnich 10 s + automatyczny zapis wyniku i ekstremów telemetrii do <code>PTX16_LOG.cfg</code> z tagiem <code>[R]</code>.</li>
+ </ul>
+
+ <h3>9.4. Prędkość makietowa GPS (<code>STOPER → Prędkość GPS</code> + <code>INFO 12</code>) <span class="tag-new">v30.0</span></h3>
+ <ul>
+ <li><strong>Skala i prawo fizyczne:</strong> wybierz jedną z 12 skal (<code>1:10</code> do <code>1:350</code>) oraz tryb <strong>Froude</strong> (<code>V_skala = V_GPS × √S</code> — właściwy dla jednostek pływających w klasach NS/NSS dla zachowania realistycznej fali dziobowej) lub <strong>Liniowy</strong> (<code>V_skala = V_GPS × S</code>).</li>
+ <li><strong>Jednostki i cel makietowy:</strong> niezależny wybór jednostki czujnika <code>GSpd</code> (<code>km/h</code> lub <code>kt</code>) oraz jednostki wyświetlania (szybka zmiana klawiszem <code>PRZYP.</code> na <code>INFO 12</code>). Po przekroczeniu ustawionego celu makietowego (np. <code>18 kt</code>) belka alarmuje o nadmiernej prędkości.</li>
+ </ul>
+
+ <h3>9.5. Checklista przedstartowa, Metryczka i Motogodziny (<code>PAMIEC → Metryczka</code> + <code>INFO 13</code>) <span class="tag-new">v30.0</span></h3>
+ <ul>
+ <li><strong>4 wbudowane szablony 6-punktowe:</strong> <code>1. Statek NS</code> (smarowanie wałów, korek zęzowy, uszczelka, pompa, syrena/MSW, failsafe), <code>2. Żaglówka NSS</code>, <code>3. Samolot RC</code>, <code>4. Model uwięziowy (F2B/F4B)</code>.</li>
+ <li><strong>Metryczka techniczna per model:</strong> zapisywana w <code>PTX16_OPS.cfg</code> — zawsze pod ręką na wodzie/lotnisku informacja o dedykowanym pakiecie, masie balastu i parametrach śruby/śmigła.</li>
+ <li><strong>Motogodziny (MTH) i przypomnienie serwisowe:</strong> zlicza czas aktywnej pracy napędu i informuje o przekroczeniu ustawionego interwału serwisowego (np. co <code>10 h</code> — smarowanie dławnic i przegląd łożysk).</li>
+ </ul>
+ </section>
+
+ <!-- ROZDZIAŁ 10 -->
+ <section class="chapter" id="sec-10">
+ <h2><span class="sec-num">10</span> Architektura modularna (7/7), zasoby EdgeTX i Backup 15/15</h2>
+ <figure class="svg-figure" data-fig="8" tabindex="0" role="button" aria-label="Powiększ Rys. 8. Architektura modularna v30.0: 7 modułów PTX16_MODS + EdgeTX API + 15 plików SD + Pełny Backup 15/15">
+ <div class="svg-stage">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660">
+<defs>
+<marker id="arr_v30_7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1E293B"/></marker>
+<marker id="arrAmb_v30_7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/></marker>
+<marker id="arrGrn_v30_7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803D"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="660" fill="#FFFFFF"/>
+<text x="600" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">8. Architektura modularna v30.0: 7 modułów PTX16_MODS + 15 plików SD + Backup 15/15</text>
+<text x="600" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#475569">Współdzielone moduły loadScript dla Tool i Widget · Mapa zasobów EdgeTX (GV6..GV9, CV10..CV11, L08..L16)</text>
+<rect x="24" y="78" width="420" height="486" rx="8" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+<rect x="24" y="78" width="420" height="26" rx="8" fill="#1E3A8A"/>
+<rect x="24" y="92" width="420" height="12" fill="#1E3A8A"/>
+<text x="38" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Aktywny model EdgeTX (natywne API Lua)</text>
+<rect x="34" y="114" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="44" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Nazwa modelu</text>
+<text x="44" y="166" font-family="Consolas, monospace" font-size="10" fill="#334155">model.getInfo / setInfo</text>
+<rect x="238" y="114" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="248" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Logika L01..L16</text>
+<text x="248" y="166" font-family="Consolas, monospace" font-size="10" fill="#334155">L08..16: MPOS/BOW/TRN/SEQ</text>
+<rect x="34" y="200" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="44" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Wejścia Inputs</text>
+<text x="44" y="252" font-family="Consolas, monospace" font-size="10" fill="#334155">L1..L6 D/R, Expo, SW, FM</text>
+<rect x="238" y="200" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="248" y="228" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Funkcje SF1..16</text>
+<text x="248" y="252" font-family="Consolas, monospace" font-size="10" fill="#334155">NOT-AUS, Głos, Reset, Hap</text>
+<rect x="34" y="286" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="44" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Miksery CH1..16</text>
+<text x="44" y="338" font-family="Consolas, monospace" font-size="10" fill="#334155">MSW, MXA, Limit, Tempomat</text>
+<rect x="238" y="286" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="248" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Zmienne GV1..9</text>
+<text x="248" y="338" font-family="Consolas, monospace" font-size="10" fill="#334155">GV6 Fok · GV7 Kurs · GV8/9</text>
+<rect x="34" y="372" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="44" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Wyjścia Outputs</text>
+<text x="44" y="424" font-family="Consolas, monospace" font-size="10" fill="#334155">REV, Subtrim, Limity, PPM</text>
+<rect x="238" y="372" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="248" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Fazy FM0..FM8</text>
+<text x="248" y="424" font-family="Consolas, monospace" font-size="10" fill="#334155">Nazwy, SW, Fade In/Out</text>
+<rect x="34" y="458" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="44" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Krzywe CV1..16</text>
+<text x="44" y="510" font-family="Consolas, monospace" font-size="10" fill="#334155">CV1..8 CPG · CV10/11 2×ESC</text>
+<rect x="238" y="458" width="196" height="74" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+<text x="248" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1E3A8A">Timery &amp; Failsafe</text>
+<text x="248" y="510" font-family="Consolas, monospace" font-size="10" fill="#334155">T1..T3 + Moduły INT/EXT</text>
+<rect x="470" y="78" width="214" height="122" rx="8" fill="#1A1C20" stroke="#FFCD00" stroke-width="2.5"/>
+ <text x="577" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#FFCD00">RDZEŃ PROFI TX 16</text>
+ <text x="577" y="120" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">SW 3.30 · v30.0</text>
+ <line x1="486" y1="130" x2="668" y2="130" stroke="#475569" stroke-width="1"/>
+ <text x="577" y="148" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle" fill="#CBD5E1">TOOL: PROFITX16.lua</text>
+ <text x="577" y="165" font-family="Consolas, monospace" font-size="10.5" text-anchor="middle" fill="#CBD5E1">WIDGET: main.lua</text>
+ <text x="577" y="186" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#46D75F">MkII 480×272 &amp; MkIII HD</text>
+ <rect x="470" y="214" width="214" height="350" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <rect x="470" y="214" width="214" height="26" rx="8" fill="#B45309"/>
+ <rect x="470" y="228" width="214" height="12" fill="#B45309"/>
+ <text x="577" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">PTX16_MODS/ (7/7 modułów)</text>
+<rect x="480" y="248" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="488" y="264" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">l10n.lua</text>
+<text x="488" y="279" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Słowniki DE / EN / PL + L10N</text>
+<rect x="480" y="292" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="488" y="308" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">mxa.lua</text>
+<text x="488" y="323" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Asystent 12× + Kursy 4P</text>
+<rect x="480" y="336" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="488" y="352" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">msw.lua</text>
+<text x="488" y="367" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">MultiSwitch + Sceny + COLREG</text>
+<rect x="480" y="380" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="488" y="396" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">log_grp.lua</text>
+<text x="488" y="411" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">BlackBox + Wykres 60 s</text>
+<rect x="480" y="424" width="194" height="38" rx="4" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+<text x="488" y="440" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">pro_ext.lua</text>
+<text x="488" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Audytor + Bat/Sag/ETA + Race</text>
+<rect x="480" y="468" width="194" height="38" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+<text x="488" y="484" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">drive_pro.lua [NEW]</text>
+<text x="488" y="499" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Limit FWD + Tempomat + 2×ESC</text>
+<rect x="480" y="512" width="194" height="38" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+<text x="488" y="528" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400E">scale_ops.lua [NEW]</text>
+<text x="488" y="543" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">GPS Froude + Checklista + MTH</text>
+<line x1="577" y1="200" x2="577" y2="212" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrAmb_v30_7)"/>
+ <line x1="446" y1="138" x2="468" y2="138" stroke="#1E293B" stroke-width="2.5" marker-start="url(#arr_v30_7)" marker-end="url(#arr_v30_7)"/>
+ <line x1="686" y1="138" x2="708" y2="138" stroke="#15803D" stroke-width="2.5" marker-start="url(#arrGrn_v30_7)" marker-end="url(#arrGrn_v30_7)"/>
+<rect x="710" y="78" width="466" height="486" rx="8" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+ <rect x="710" y="78" width="466" height="26" rx="8" fill="#0F766E"/>
+ <rect x="710" y="92" width="466" height="12" fill="#0F766E"/>
+ <text x="724" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Karta SD (/SCRIPTS/TOOLS/ — 15 plików .cfg)</text>
+<rect x="718" y="110.0" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="127.0" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_SYS.cfg</text>
+<text x="842" y="127.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Język, kontrast, HD, dźwięki, alarmy, budzik, PIN</text>
+<rect x="718" y="139.8" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="156.8" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_FS.cfg</text>
+<text x="842" y="156.8" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Tabela Failsafe CH1..CH16 (per model)</text>
+<rect x="718" y="169.6" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="186.6" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_DG.cfg</text>
+<text x="842" y="186.6" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Przypisania pokręteł DIGI S1 / S2 (per model)</text>
+<rect x="718" y="199.4" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="216.4" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_ADV.cfg</text>
+<text x="842" y="216.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Sekwencery Podw./Klapy/Silnik + MultiPos</text>
+<rect x="718" y="229.2" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="246.2" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_VAR.cfg</text>
+<text x="842" y="246.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Wario: opadanie, strefa martwa, raster (m)</text>
+<rect x="718" y="259.0" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="276.0" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_TRN.cfg</text>
+<text x="842" y="276.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Uczeń/Trener L/S: SW, kolejność, Override</text>
+<rect x="718" y="288.8" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="305.8" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_MXA.cfg</text>
+<text x="842" y="305.8" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">12 szablonów Asystenta + Kursy żagla 4P (v30)</text>
+<rect x="718" y="318.6" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="335.6" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_FMV.cfg</text>
+<text x="842" y="335.6" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Alerty głosowe/tonowe faz lotu FM0..FM8</text>
+<rect x="718" y="348.4" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="365.4" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_CHK.cfg</text>
+<text x="842" y="365.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Checklista bezpieczeństwa SAFETY (THR+4×SW)</text>
+<rect x="718" y="378.2" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="395.2" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_LOG.cfg</text>
+<text x="842" y="395.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Czarna skrzynka — 10 sesji (+ tag R wyścig)</text>
+<rect x="718" y="408.0" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="425.0" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_MSW.cfg</text>
+<text x="842" y="425.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">MultiSwitch v3 PRO (HW*, G1..4, Sceny, COLREG)</text>
+<rect x="718" y="437.8" width="450" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="454.8" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_EXT.cfg</text>
+<text x="842" y="454.8" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Pakiet mAh/Chemia/Sag + Race + Pitch/Gaz</text>
+<rect x="718" y="467.6" width="450" height="26" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<text x="726" y="484.6" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#92400E">PTX16_DRV.cfg</text>
+<text x="842" y="484.6" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">NOWY v30: Limit FWD, Tempomat, Balans 2×ESC</text>
+<rect x="718" y="497.4" width="450" height="26" rx="3" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<text x="726" y="514.4" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#92400E">PTX16_OPS.cfg</text>
+<text x="842" y="514.4" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">NOWY v30: GPS skala/Froude, Checklista, Metryczka</text>
+<rect x="718" y="527.2" width="450" height="26" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<text x="726" y="544.2" font-family="Consolas, monospace" font-size="10.8" font-weight="700" fill="#0F766E">PTX16_STAT.cfg</text>
+<text x="842" y="544.2" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#334155">Nalot modelu (Betriebszeit) i czas radia</text>
+<rect x="24" y="580" width="1152" height="60" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+ <text x="44" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#92400E">PEŁNY BACKUP PROFILU (15/15 plików): PTX16_BKP.cfg | AUDYTOR BEZPIECZEŃSTWA (8 testów live): PAMIEC &gt; Audytor bezp.</text>
+ <text x="44" y="625" font-family="Segoe UI, Arial, sans-serif" font-size="11.8" fill="#334155">USTAW. → Język i Kopia → „Eksport profilu -&gt; SD” / „Import profilu &lt;- SD” (potwierdzenie REV/CLR) — 100% migracja TX16S MkII &lt;-&gt; MkIII.</text>
+</svg>
+ </div>
+ <figcaption>
+ <span class="fig-cap-text">Rys. 8. Architektura modularna v30.0: 7 modułów PTX16_MODS + EdgeTX API + 15 plików SD + Pełny Backup 15/15</span>
+ <span class="fig-zoom-hint">Kliknij, aby powiększyć (SVG)</span>
+ </figcaption>
+</figure>
+
+ <h3>10.1. Mapa zasobów EdgeTX używanych przez moduły v30.0</h3>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Zasób EdgeTX</th><th>Moduł / funkcja</th><th>Uwagi</th></tr></thead>
+ <tbody>
+ <tr><td><code>GV6</code></td><td>Winda żaglowa — mikro-trym foka (<code>INFO 14</code>)</td><td>Regulacja <code>FOK − / +</code> w czasie żeglugi.</td></tr>
+ <tr><td><code>GV7</code></td><td>Winda żaglowa — pamięć 4 kursów <code>BEJD/POLW/BAKS/FORD</code></td><td>Wybierane dotykiem na <code>INFO 14</code>.</td></tr>
+ <tr><td><code>GV8</code></td><td>Napęd PRO — Ogranicznik makietowy <code>FWD</code></td><td><code>30..100%</code> (ręcznie lub pokrętłem S1/S2/LS/RS).</td></tr>
+ <tr><td><code>GV9</code></td><td>Napęd PRO — Tempomat marszowy</td><td><code>10..100%</code>; auto-stop przy <code>THR &lt; −15%</code> lub <code>NOT-AUS</code>.</td></tr>
+ <tr><td><code>CV1..CV4</code> / <code>CV5..CV8</code></td><td>Krzywe sprzężone <code>GAZ</code> / <code>PITCH</code> (<code>FM0..FM3</code>)</td><td>Edytor podwójny w <code>MIKSER → Krzywe Pitch/Gaz</code>.</td></tr>
+ <tr><td><code>CV10</code> / <code>CV11</code></td><td>Balans napędu 2×ESC (Lewy / Prawy silnik)</td><td>Krzywe 9P z osobnym biasem FWD/REV i strefą martwą.</td></tr>
+ <tr><td><code>CV15</code></td><td>Krzywa gazu 9P (<code>DRAZKI → Gaz</code>)</td><td>Współpracuje z odcięciem <code>NOT-AUS</code> i rozbiegiem.</td></tr>
+ <tr><td><code>L08..L16</code></td><td><code>L09</code> Bow Thruster · <code>L10..13</code> Trener · <code>L14..16</code> Sekwencer · <code>L08..16</code> MultiPos 2×SW</td><td>Kolizje wykrywane automatycznie przez <strong>Audytora</strong>.</td></tr>
+ </tbody>
+ </table>
+ </div>
+
+ <h3>10.2. Wykaz 15 plików konfiguracyjnych w <code>/SCRIPTS/TOOLS/</code> i Pełny Backup 15/15</h3>
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Plik SD</th><th>Przechowywane dane</th></tr></thead>
+ <tbody>
+ <tr><td><code>PTX16_SYS.cfg</code></td><td>Ustawienia globalne UI: język, kontrast, styl trymerów, tryb HD (MkIII), <code>% / µs</code>, dźwięki, progi 5 LED, budzik, PIN, auto-log.</td></tr>
+ <tr><td><code>PTX16_FS.cfg</code></td><td>Tabela Failsafe <code>CH1..CH16</code> (per model).</td></tr>
+ <tr><td><code>PTX16_DG.cfg</code></td><td>Przypisania pokręteł <code>DIGI S1 / S2</code> (per model).</td></tr>
+ <tr><td><code>PTX16_ADV.cfg</code></td><td>Sekwencery (<code>Podw./Klapy/Silnik</code>) i <code>MultiPos</code> (per model).</td></tr>
+ <tr><td><code>PTX16_VAR.cfg</code></td><td>Wariometr i raster komunikatów wysokości (per model).</td></tr>
+ <tr><td><code>PTX16_TRN.cfg</code></td><td>Uczeń / Trener L/S i próg przejęcia Override (per model).</td></tr>
+ <tr><td><code>PTX16_MXA.cfg</code></td><td>12 szablonów Asystenta Mikserów v2 + pamięć 4 kursów żagla (per model).</td></tr>
+ <tr><td><code>PTX16_FMV.cfg</code></td><td>Alerty głosowe/tonowe faz lotu <code>FM0..FM8</code> (per model).</td></tr>
+ <tr><td><code>PTX16_CHK.cfg</code></td><td>Reguły aktywnej checklisty <code>SAFETY</code> (per model).</td></tr>
+ <tr><td><code>PTX16_LOG.cfg</code></td><td>Czarna skrzynka — do 10 ostatnich sesji (<code>A / M / R</code>, per model).</td></tr>
+ <tr><td><code>PTX16_MSW.cfg</code></td><td>MultiSwitch v3 PRO: kafelki, HW, grupy <code>G1..4</code>, Slow, 6 scen S1..S6 i COLREG (per model).</td></tr>
+ <tr><td><code>PTX16_EXT.cfg</code></td><td>Pakiet mAh/Chemia/Sag/ETA, Stoper zawodniczy i kanały <code>Pitch/Gaz</code> (per model).</td></tr>
+ <tr><td><code>PTX16_DRV.cfg</code> <span class="tag-new">v30.0</span></td><td>Napęd PRO: Ogranicznik FWD, Tempomat oraz Balans 2×ESC (per model).</td></tr>
+ <tr><td><code>PTX16_OPS.cfg</code> <span class="tag-new">v30.0</span></td><td>Prędkość makietowa GPS, Checklista startowa, Metryczka i Motogodziny/Serwis (per model).</td></tr>
+ <tr><td><code>PTX16_STAT.cfg</code></td><td>Licznik nalotu modeli (<code>Betriebszeit</code>) oraz łączny czas pracy radia.</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <ol>
+ <li>Wejdź w <code>USTAW. → Język i Kopia</code> i wybierz <strong><code>Eksport profilu -&gt; SD</code></strong> — wszystkie 15 plików zapisze się w jednym pliku <code>PTX16_BKP.cfg</code> (status <code>OK 15/15</code>).</li>
+ <li>Aby przenieść konfigurację między aparaturami (np. TX16S MkII ↔ MkIII), skopiuj <code>PTX16_BKP.cfg</code> do <code>/SCRIPTS/TOOLS/</code>, wybierz <strong><code>Import profilu &lt;- SD</code></strong> i potwierdź klawiszem <strong><code>REV/CLR</code></strong>.</li>
+ </ol>
+ </section>
+
+ <!-- ROZDZIAŁ 11 -->
+ <section class="chapter" id="sec-11">
+ <h2><span class="sec-num">11</span> Ściągawka skrótów kontekstowych (<code>PRZYP.</code> i <code>REV/CLR</code>)</h2>
+ <div class="filter-bar" id="shortcutFilters">
+ <button class="chip active" data-cat="all">Wszystkie</button>
+ <button class="chip" data-cat="info">Ekrany INFO 1–14</button>
+ <button class="chip" data-cat="geber">DRAZKI / MSW / Napęd PRO</button>
+ <button class="chip" data-cat="mixer">MIKSER / CPG / Żagle</button>
+ <button class="chip" data-cat="servo">SERWO / 2×ESC</button>
+ <button class="chip" data-cat="tools">Audytor / Race / GPS / Ops</button>
+ </div>
+ <div class="table-wrap">
+ <table id="shortcutTable">
+ <thead><tr><th>Miejsce w systemie</th><th>Klawisz <code>PRZYP.</code> (AUFSCH)</th><th>Klawisz <code>REV / CLR</code></th></tr></thead>
+ <tbody>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 1</code> (System)</strong></td><td>Odblokuj / zablokuj pokrętła <code>DIGI S1 / S2</code></td><td>— (<code>ENTER</code> kasuje zatrzaśnięte alarmy)</td></tr>
+ <tr data-cat="info"><td><strong>Ekrany <code>INFO 7 / 8</code> (Monitor Serw)</strong></td><td>—</td><td>Przełącz wyświetlanie <code>% &lt;-&gt; PWM µs</code></td></tr>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 9</code> (Wykres 60 s)</strong></td><td>Przełącz wykres na następny czujnik</td><td>Wyzeruj historię bieżącego czujnika</td></tr>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 10</code> (MultiSwitch v3)</strong></td><td>Przesuń ramkę wyboru kafelka <code>F01..F16</code></td><td>Wyłącz wszystkie funkcje naraz (<code>ALL OFF</code>)</td></tr>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 11</code> (Sceny &amp; COLREG)</strong> <span class="tag-new">v30.0</span></td><td>Zapisz bieżący stan MSW do wybranej sceny <code>S1..S6</code></td><td>Przerwij sygnał COLREG / wyłącz wszystkie funkcje</td></tr>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 12</code> (Prędkość GPS)</strong> <span class="tag-new">v30.0</span></td><td>Przełącz jednostkę wyświetlania <code>kt &lt;-&gt; km/h</code></td><td>Wyzeruj rekord <code>Vmax</code> (makietowy i rzecz.)</td></tr>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 13</code> (Checklista &amp; Metryczka)</strong> <span class="tag-new">v30.0</span></td><td>Przejdź bezpośrednio do edycji Metryczki modelu</td><td>Wyzeruj wszystkie 6 odhaczeń checklisty</td></tr>
+ <tr data-cat="info"><td><strong>Ekran <code>INFO 14</code> (Kursy żagla 4P)</strong> <span class="tag-new">v30.0</span></td><td>Włącz / wyłącz luzowanie szkwałowe (z <code>Slow Down</code>)</td><td>Wyzeruj mikro-trym foka <code>GV6 = 0%</code></td></tr>
+ <tr data-cat="geber"><td><strong><code>DRAZKI → Oś</code> (Multi-linia D/R)</strong></td><td>Skok do aktywnej linii / <code>%/GV</code> / inwersja <code>!</code> / bieżąca FM</td><td>Reset wartości, wyczyszczenie <code>SW</code>, <code>FM=WSZ.</code> lub usunięcie linii</td></tr>
+ <tr data-cat="geber"><td><strong><code>DRAZKI → Napęd PRO</code></strong> <span class="tag-new">v30.0</span></td><td>Odwróć polaryzację (<code>!</code>) przełącznika Tempomatu</td><td>Natychmiastowe wyłączenie Tempomatu / usunięcie mikserów limitu</td></tr>
+ <tr data-cat="geber"><td><strong><code>DRAZKI → MultiSwitch</code></strong></td><td>Odwróć polaryzację (<code>!</code>) przełącznika HW funkcji lub sceny</td><td>Wyczyść parametr, <code>ALL OFF</code> lub usuń miksery MSW</td></tr>
+ <tr data-cat="geber"><td><strong><code>DRAZKI → Trymery</code></strong></td><td>Skok do aktywnej fazy lub <strong>Trim → Subtrim</strong></td><td>Wyzeruj trym osi (lub wszystkie naraz)</td></tr>
+ <tr data-cat="mixer"><td><strong><code>MIKSER</code> (Lista i Szczegóły)</strong></td><td>Na liście: przesuwanie linii; w szczegółach: <code>%/GV</code> i <code>!</code></td><td>Odwróć znak wagi/GV, zmień typ krzywej lub usuń linię</td></tr>
+ <tr data-cat="mixer"><td><strong><code>MIKSER → Krzywe Pitch/Gaz</code></strong></td><td>Natychmiastowe przełączenie edycji <code>GAZ &lt;-&gt; PITCH</code></td><td>Przeładuj preset lub zresetuj punkt krzywej</td></tr>
+ <tr data-cat="servo"><td><strong><code>SERWO → Kalibracja / Balans 2×ESC</code></strong> <span class="tag-new">v30.0</span></td><td>Włącz / wyłącz klamrę <strong><code>Abgleichhilfe</code></strong></td><td>Rewers <code>REV</code> / zerowanie biasu FWD/REV / Start-Stop Auto-testu</td></tr>
+ <tr data-cat="tools"><td><strong><code>Mapa przypisań / Audytor</code></strong></td><td>Ponowne pełne skanowanie modelu</td><td>Z Mapy: <strong>szybkie przejście do Audytora modelu</strong></td></tr>
+ <tr data-cat="tools"><td><strong><code>Pakiet mAh / Stoper / GPS / Metryczka</code></strong></td><td>Na <code>SW</code> (Race): odwróć <code>!</code></td><td>Zerowanie <code>mAh</code> / reset biegu / reset <code>Vmax</code> / zerowanie serwisu MTH</td></tr>
+ </tbody>
+ </table>
+ </div>
+ </section>
+
+ <!-- ROZDZIAŁ 12 -->
+ <section class="chapter" id="sec-12">
+ <h2><span class="sec-num">12</span> FAQ i rozwiązywanie problemów</h2>
+ <ul>
+ <li><strong>Po aktualizacji do v30.0 radio nadal uruchamia starszą wersję lub brakuje nowych ekranów <code>INFO 11–14</code>:</strong> Usuń z karty SD wszystkie stare pliki skompilowane <code>*.luac</code> z folderów <code>/SCRIPTS/TOOLS/</code>, <code>/SCRIPTS/TOOLS/PTX16_MODS/</code> i <code>/WIDGETS/PROFITX16/</code>, a następnie zrestartuj radio.</li>
+ <li><strong>Na ekranie <code>INFO 6</code> widać mniej niż <code>Moduly SD: 7/7</code>:</strong> Sprawdź, czy w <code>/SCRIPTS/TOOLS/PTX16_MODS/</code> znajdują się wszystkie 7 plików: <code>l10n.lua</code>, <code>mxa.lua</code>, <code>msw.lua</code>, <code>log_grp.lua</code>, <code>pro_ext.lua</code>, <code>drive_pro.lua</code> i <code>scale_ops.lua</code>.</li>
+ <li><strong>Nie widać ekranu <code>INFO 14</code> (Kursy żagla 4P):</strong> To celowe zachowanie — ekran <code>INFO 14</code> pojawia się w karuzeli tylko dla modeli, w których aktywowano szablon <code>#10 WINDA ŻAGLOWA</code> w Asystencie Mikserów (<code>MIKSER → + Asystent mikserow</code>). Dla pozostałych modeli karuzela kończy się na <code>INFO 13</code>.</li>
+ <li><strong>Audytor zgłasza kolizję <code>L09</code> lub <code>L14..L16</code>:</strong> Sprawdź, czy nie łączysz <code>MultiPos 2×SW</code> (zajmuje <code>L08..L16</code>) ze <code>Sterem strumieniowym</code> (<code>L09</code>), <code>Trenerem Override</code> (<code>L10..L13</code>) lub <code>Sekwencerem</code> (<code>L14..L16</code>). W takim przypadku przełącz <code>MultiPos</code> na tryb <code>6POS</code> (nie używa przełączników logicznych!).</li>
+ <li><strong>Na <code>INFO 12</code> (Prędkość GPS) wyświetla się <code>---</code>:</strong> Sprawdź, czy odbiornik wysyła czujnik <code>GSpd</code> i przeskanuj czujniki w <code>USTAW. → RF / Telemetria</code>. Dla modeli pływających zalecane jest prawo <strong>Froude</strong> (<code>√S</code>).</li>
+ <li><strong>Druk do wektorowego PDF:</strong> Kliknij <strong>„Drukuj / PDF”</strong> na górnym pasku (lub <code>Ctrl+P</code>) i wybierz <em>Zapisz jako PDF</em> — wszystkie 8 schematów SVG zapisze się w pełnej ostrości wektorowej.</li>
+ </ul>
+ </section>
+
+ <footer>
+ MULTIPLEX PROFI TX 16 Master Edition · SW 3.30 · v30.0 (7/7 modułów · 14 ekranów INFO · Backup 15/15) · Start projektu: 13.12.2026 23:00 · Czas projektu: 167 godz. 42 min · Dokumentacja offline HTML5 + 8× inline SVG
+ </footer>
+ </main>
+ </div>
+
+ <div class="lightbox" id="lightbox" aria-hidden="true">
+ <div class="lb-bar">
+ <span class="lb-title" id="lbTitle"></span>
+ <button class="btn btn-accent" id="lbClose">✕ Zamknij (ESC)</button>
+ </div>
+ <div class="lb-body" id="lbBody"></div>
+ </div>
+
+ <script>
+ (function () {
+ const root = document.documentElement;
+ const btnTheme = document.getElementById('btnTheme');
+ const btnPrint = document.getElementById('btnPrint');
+ const btnMenu = document.getElementById('btnMenu');
+ const sidebar = document.getElementById('sidebar');
+ const searchInput = document.getElementById('searchInput');
+ const searchClear = document.getElementById('searchClear');
+ const searchBanner = document.getElementById('searchBanner');
+ const searchSummary = document.getElementById('searchSummary');
+ const searchResetBtn = document.getElementById('searchResetBtn');
+ const chapters = Array.from(document.querySelectorAll('section.chapter'));
+ const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+
+ const savedTheme = localStorage.getItem('ptx16_doc_theme');
+ if (savedTheme === 'dark') { root.setAttribute('data-theme', 'dark'); btnTheme.textContent = '☀ Jasny'; }
+ btnTheme.addEventListener('click', () => {
+ const dark = root.getAttribute('data-theme') === 'dark';
+ root.setAttribute('data-theme', dark ? 'light' : 'dark');
+ btnTheme.textContent = dark ? '🌙 Ciemny' : '☀ Jasny';
+ localStorage.setItem('ptx16_doc_theme', dark ? 'light' : 'dark');
+ });
+ btnPrint.addEventListener('click', () => window.print());
+ btnMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+ tocLinks.forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+ const observer = new IntersectionObserver(entries => {
+ entries.forEach(en => {
+ if (en.isIntersecting) {
+ const id = en.target.getAttribute('id');
+ tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+ }
+ });
+ }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+ chapters.forEach(ch => observer.observe(ch));
+
+ function applySearch(q) {
+ const needle = q.trim().toLowerCase();
+ searchClear.style.display = needle ? 'block' : 'none';
+ if (!needle) {
+ chapters.forEach(c => c.classList.remove('hidden-by-search'));
+ searchBanner.classList.remove('show');
+ return;
+ }
+ let shown = 0;
+ chapters.forEach(c => {
+ const hit = c.textContent.toLowerCase().includes(needle);
+ c.classList.toggle('hidden-by-search', !hit);
+ if (hit) shown++;
+ });
+ searchSummary.textContent = shown > 0
+ ? `Znaleziono pasujące rozdziały: ${shown} / ${chapters.length} dla „${q.trim()}”`
+ : `Brak wyników dla „${q.trim()}”`;
+ searchBanner.classList.add('show');
+ }
+ searchInput.addEventListener('input', e => applySearch(e.target.value));
+ function resetSearch() { searchInput.value = ''; applySearch(''); searchInput.focus(); }
+ searchClear.addEventListener('click', resetSearch);
+ searchResetBtn.addEventListener('click', resetSearch);
+ document.addEventListener('keydown', e => {
+ if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchInput.focus(); searchInput.select(); }
+ });
+
+ const filterChips = Array.from(document.querySelectorAll('#shortcutFilters .chip'));
+ const shortcutRows = Array.from(document.querySelectorAll('#shortcutTable tbody tr'));
+ filterChips.forEach(chip => {
+ chip.addEventListener('click', () => {
+ filterChips.forEach(c => c.classList.remove('active'));
+ chip.classList.add('active');
+ const cat = chip.getAttribute('data-cat');
+ shortcutRows.forEach(tr => {
+ tr.style.display = (cat === 'all' || tr.getAttribute('data-cat') === cat) ? '' : 'none';
+ });
+ });
+ });
+
+ const lightbox = document.getElementById('lightbox');
+ const lbTitle = document.getElementById('lbTitle');
+ const lbBody = document.getElementById('lbBody');
+ const lbClose = document.getElementById('lbClose');
+ function openLightbox(fig) {
+ const svg = fig.querySelector('svg');
+ const cap = fig.querySelector('.fig-cap-text');
+ if (!svg) return;
+ lbTitle.textContent = cap ? cap.textContent : 'Ilustracja SVG';
+ lbBody.innerHTML = '';
+ lbBody.appendChild(svg.cloneNode(true));
+ lightbox.classList.add('open');
+ lightbox.setAttribute('aria-hidden', 'false');
+ }
+ function closeLightbox() {
+ lightbox.classList.remove('open');
+ lightbox.setAttribute('aria-hidden', 'true');
+ lbBody.innerHTML = '';
+ }
+ document.querySelectorAll('.svg-figure').forEach(fig => {
+ fig.addEventListener('click', () => openLightbox(fig));
+ fig.addEventListener('keydown', e => {
+ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(fig); }
+ });
+ });
+ lbClose.addEventListener('click', closeLightbox);
+ lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+ })();
+ </script>
+</body>
+</html>

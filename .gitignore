@@ -1,0 +1,16 @@
+# EdgeTX compiled Lua bytecode
+*.luac
+
+# User-specific runtime configs & backups
+PTX16_*.cfg
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+.vscode/
+
+# Local deployment helpers
+deploy_wi-to_github.ps1
